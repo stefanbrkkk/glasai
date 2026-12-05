@@ -1704,3 +1704,48 @@ booking widget. If the client wants the form on-page, it needs two field labels
 and a success message in Serbian, written by a native speaker, plus somewhere
 to post to. That is the highest-value hour of work left on this site, and it is
 not something the brief let me invent.
+
+---
+
+## 11 · December 2026 — minutes, a trial, and claims that hold
+
+Asked for by the client after a review of the business, and kept to what the
+page says rather than how it looks. The design was reviewed again for this
+round and left alone: the look is finished, a glass treatment would cost the
+nav its measured contrast, and nothing about the look is what stops a visitor
+from writing.
+
+1. **Plans are sold by the minute, not by the call.** Starter holds 300
+   minutes, Professional 700, Enterprise is agreed. A call that runs long costs
+   more to carry than a short one, and a plan counted in calls cannot say so.
+   The note under the plans now carries the trial (14 days, up to 100 minutes)
+   and the price of an extra minute (0,35 €).
+2. **No claim the page cannot stand behind.** „Najpopularniji” is gone — there
+   are no customers yet to make a plan the most popular — and the badge says
+   „Preporučujemo”. The announcement that the caller is speaking to an AI is
+   described as the house rule it is, not as a legal duty: Serbia has no such
+   law in force, and the copy round now fails if the claim returns. The answer
+   about recordings says who can see them and who processes them, instead of
+   „dostupni su samo vama”.
+3. **The address opens a message that asks for what a reply needs** — a
+   subject, and three lines to fill in: the firm, a phone number, a time. The
+   copy button still copies the bare address.
+4. **Page views are counted.** Vercel Web Analytics, the plain-HTML snippet,
+   no cookies. The route exists only on Vercel and only once Analytics is
+   enabled for the project; until then the request is a 404 and nothing else
+   changes. Custom events need a paid Vercel plan and are not sent.
+5. **The harness finds its browser from the environment.** `PW` and `PW_EXE`
+   name Playwright and the Chromium it drives, in `audit.js` and in
+   `.audit/copy-check.mjs`, which also finds the repository from its own path.
+   Both serve the analytics route themselves, so a clean run stays clean.
+
+Not done here, and why: the firm's name, seat and registry numbers belong in
+the footer and are waiting on the numbers themselves; the demo still ends at
+forty seconds, which is the client's own choice; an on-page form still needs
+somewhere to post to.
+
+Run for this round, on Chromium 1243: the content round 109/109;
+`audit.js --quick` 286/287. The one failure is round 14c's height ramp of the
+demo block (terms → control lands in a single frame), and it fails the same
+way on the unchanged page in this sandbox — a frame-timing check, not a change
+in the block, which this round does not touch.
