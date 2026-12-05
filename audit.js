@@ -21,7 +21,7 @@ const http = require('http');
 const { chromium, devices } = require(process.env.PW || '/opt/node22/lib/node_modules/playwright');
 
 const ROOT = __dirname;
-const EXE = '/opt/pw-browsers/chromium-1194/chrome-linux/chrome';
+const EXE = process.env.PW_EXE || '/opt/pw-browsers/chromium-1194/chrome-linux/chrome';
 const SHOTS = path.join(ROOT, '.audit', 'shots');
 const FIX = path.join(ROOT, '.audit', 'fixtures');
 const NM = path.join(ROOT, '.audit', 'node_modules');
@@ -79,6 +79,8 @@ function serve() {
   return new Promise(res => {
     const srv = http.createServer((req, rq) => {
       const u = decodeURIComponent(req.url.split('?')[0]);
+      /* the host's own analytics route — it exists only on Vercel, so the harness answers for it */
+      if (u === '/_vercel/insights/script.js') { rq.writeHead(200, { 'content-type': 'text/javascript; charset=utf-8' }); rq.end(''); return; }
       const f = path.join(ROOT, u === '/' ? 'index.html' : u);
       if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { rq.writeHead(404); rq.end('404'); return; }
       sendFile(f, req, rq);
@@ -360,7 +362,7 @@ const LAPTOP_ST = `(() => {
     rec(4, 'page scrolls', st.canScroll === true);
     rec(4, 'body text present', st.text > 2500, st.text + ' chars');
     const lap = await page.evaluate(LAPTOP_ST);
-    rec(4, 'the laptop stands open, untransformed, with the address and its button in plain view', lap.identity && lap.lidRatio >= 0.99 && lap.uiShown && lap.mail === 'mailto:support@glasai.online', JSON.stringify(lap));
+    rec(4, 'the laptop stands open, untransformed, with the address and its button in plain view', lap.identity && lap.lidRatio >= 0.99 && lap.uiShown && lap.mail.startsWith('mailto:support@glasai.online?subject='), JSON.stringify(lap));
     await page.waitForTimeout(5000);                /* the engine gets 8 s before the block folds */
     const talk = await page.evaluate(`({ gone: document.querySelector('#talk').classList.contains('is-gone'), ready: document.querySelector('#talk').classList.contains('is-ready'),
       talkVisible: document.querySelector('#talk').offsetHeight > 0 })`);
@@ -1235,7 +1237,7 @@ const LAPTOP_ST = `(() => {
     rec(15, 'the button copies the address to the clipboard', after.clip === 'support@glasai.online', JSON.stringify(after.clip));
     rec(15, 'it says „Kopirano” and announces it once, at the same width', after.done && after.label === 'visible/hidden' && after.status === 'Adresa je kopirana.' && before.name === 'hidden' && Math.abs(after.w - before.w) < 0.5, JSON.stringify(after));
     rec(15, 'and is back to „Kopiraj adresu” two seconds later, the announcement cleared', !later.done && later.idle === 'visible' && later.status === '', JSON.stringify(later));
-    rec(15, 'the address itself is a mailto link', open.mail === 'mailto:support@glasai.online' && open.copy === 'Kopiraj adresu');
+    rec(15, 'the address itself is a mailto link', open.mail.startsWith('mailto:support@glasai.online?subject=') && open.copy === 'Kopiraj adresu');
     /* an instant jump to the bottom — a hash link, a dragged scrollbar —
        leaves the laptop open, not caught mid-hinge */
     await page.evaluate(SCROLL_TO + `(0)`); await page.waitForTimeout(600);

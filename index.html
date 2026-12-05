@@ -43,6 +43,11 @@ try { if (!localStorage.getItem("loglevel:livekit")) localStorage.setItem("logle
 
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
+<!-- Vercel Web Analytics: page views and referrers, no cookies. The route
+     exists only on Vercel and only once Analytics is enabled for the project. -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" integrity="sha384-tKsJDT6PlUI0pSBt9/sBKJluKgA19/a6mBrDsZaXotLB4ZYfMGM6xt6/WgGpYhTm" crossorigin="anonymous"></script>
 
 <style>
@@ -2006,7 +2011,7 @@ html:not(.js) .faq-panel > div,
                           <div class="ph-turn ph-turn--agent">
                             <span class="ph-who">Agent</span>
                             <p class="ph-bubble">Ordinacija Novak, dobar dan. Ja sam veštačka inteligencija, poziv se snima. Za osobu recite operater.</p>
-                            <span class="ph-note" id="ph-note">zakonska najava</span>
+                            <span class="ph-note" id="ph-note">obavezna najava</span>
                           </div>
 
                           <span class="ph-typing ph-typing--caller" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -2161,7 +2166,7 @@ html:not(.js) .faq-panel > div,
         <span class="feat-ico" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M12 3.2 5 5.9v5.3c0 4.4 2.9 8.3 7 9.6 4.1-1.3 7-5.2 7-9.6V5.9z"/><polyline class="anim anim--pop" points="8.9 12.1 11.1 14.3 15.2 9.9"/></svg>
         </span>
-        <h3>Usklađen sa zakonom</h3>
+        <h3>Iskren prema pozivaocu</h3>
         <p>Agent u prvoj rečenici kaže da je veštačka inteligencija i da se poziv snima. Pozivalac u svakom trenutku može da traži čoveka.</p>
       </li>
       <li class="feat" data-fx="card">
@@ -2300,7 +2305,7 @@ html:not(.js) .faq-panel > div,
         <h3 class="price-name">Starter</h3>
         <p class="price-fig"><span>99&nbsp;€</span> <span class="price-per">/ mesečno</span></p>
         <ul class="price-list">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.6 9.4 17.5 19.5 7"/></svg>Do 200 poziva mesečno</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.6 9.4 17.5 19.5 7"/></svg>300 minuta razgovora mesečno</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.6 9.4 17.5 19.5 7"/></svg>Zakazivanje termina</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.6 9.4 17.5 19.5 7"/></svg>Prebacivanje na čoveka</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.6 9.4 17.5 19.5 7"/></svg>Osnovni izveštaji</li>
@@ -2309,11 +2314,11 @@ html:not(.js) .faq-panel > div,
       </li>
 
       <li class="price price--hi" data-fx="plan">
-        <p class="price-badge">Najpopularniji</p>
+        <p class="price-badge">Preporučujemo</p>
         <h3 class="price-name">Professional</h3>
         <p class="price-fig"><span>199&nbsp;€</span> <span class="price-per">/ mesečno</span></p>
         <ul class="price-list">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.6 9.4 17.5 19.5 7"/></svg>Do 600 poziva mesečno</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.6 9.4 17.5 19.5 7"/></svg>700 minuta razgovora mesečno</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.6 9.4 17.5 19.5 7"/></svg>Sve iz Starter paketa</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.6 9.4 17.5 19.5 7"/></svg>Prilagođena skripta i ton</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.6 9.4 17.5 19.5 7"/></svg>Prioritetna podrška</li>
@@ -2325,7 +2330,7 @@ html:not(.js) .faq-panel > div,
         <h3 class="price-name">Enterprise</h3>
         <p class="price-fig"><span>Po dogovoru</span></p>
         <ul class="price-list">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.6 9.4 17.5 19.5 7"/></svg>Neograničeni pozivi</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.6 9.4 17.5 19.5 7"/></svg>Minuti po dogovoru</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.6 9.4 17.5 19.5 7"/></svg>Više lokacija</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.6 9.4 17.5 19.5 7"/></svg>Integracije po meri</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.6 9.4 17.5 19.5 7"/></svg>Ugovor o nivou usluge (SLA)</li>
@@ -2334,7 +2339,7 @@ html:not(.js) .faq-panel > div,
       </li>
     </ul>
 
-    <p class="price-note" data-reveal data-lines>Podešavanje za sedam dana. Bez ugovorne obaveze — otkažite bilo kad.</p>
+    <p class="price-note" data-reveal data-lines>Prvih 14 dana besplatno, do 100 minuta. Dodatni minut 0,35&nbsp;€. Bez ugovorne obaveze — otkažite bilo kad.</p>
   </div>
 </section>
 
@@ -2349,7 +2354,7 @@ html:not(.js) .faq-panel > div,
     <div class="faq-list" id="faq" data-reveal>
       <div class="faq-item">
         <h3><button class="faq-q" type="button" id="faq-q1" aria-expanded="true" aria-controls="faq-p1">Da li agent kaže da je veštačka inteligencija?<svg class="faq-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></button></h3>
-        <div class="faq-panel" id="faq-p1" data-open="true"><div><p>Da, na početku svakog poziva. To je zakonska obaveza i mi je ne zaobilazimo. U praksi ne smeta — ljudi žele brz odgovor i termin, a ne da pogađaju s kim razgovaraju.</p></div></div>
+        <div class="faq-panel" id="faq-p1" data-open="true"><div><p>Da, na početku svakog poziva. To je naše pravilo i ne zaobilazimo ga. U praksi ne smeta — ljudi žele brz odgovor i termin, a ne da pogađaju s kim razgovaraju.</p></div></div>
       </div>
       <div class="faq-item">
         <h3><button class="faq-q" type="button" id="faq-q2" aria-expanded="false" aria-controls="faq-p2">Da li agent zvuči robotski?<svg class="faq-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></button></h3>
@@ -2377,7 +2382,7 @@ html:not(.js) .faq-panel > div,
       </div>
       <div class="faq-item">
         <h3><button class="faq-q" type="button" id="faq-q8" aria-expanded="false" aria-controls="faq-p8">Šta se dešava sa snimcima razgovora?<svg class="faq-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></button></h3>
-        <div class="faq-panel" id="faq-p8"><div><p>Čuvaju se bezbedno i dostupni su samo vama, u skladu sa propisima o zaštiti podataka o ličnosti.</p></div></div>
+        <div class="faq-panel" id="faq-p8"><div><p>Snimke i transkripte vidite vi i mi, radi podrške. Obrađuje ih servis ElevenLabs, a rok čuvanja dogovaramo sa vama, u skladu sa propisima o zaštiti podataka o ličnosti.</p></div></div>
       </div>
     </div>
   </div>
@@ -2412,7 +2417,7 @@ html:not(.js) .faq-panel > div,
               </div>
               <div class="lap-ui" id="lap-ui">
                 <h3 class="lap-title">Pišite nam.</h3>
-                <a class="lap-mail" id="lap-mail" href="mailto:support@glasai.online">support@glasai.online</a>
+                <a class="lap-mail" id="lap-mail" href="mailto:support@glasai.online?subject=GLAS%20AI%20demo&amp;body=Zdravo%2C%0D%0A%0D%0Azanima%20me%20GLAS%20AI.%0D%0A%0D%0AFirma%3A%20%0D%0ATelefon%3A%20%0D%0AKada%20mi%20odgovara%20poziv%3A%20">support@glasai.online</a>
                 <div class="lap-row">
                   <button class="btn btn--primary btn--magnetic lap-copy" id="lap-copy" type="button">
                     <span class="lap-copy-face is-on" id="lap-copy-idle"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>Kopiraj adresu</span>

@@ -3,13 +3,17 @@
    Every visible string is diffed against §8/§6/§7 character for character.
    Only NBSP (U+00A0, required by §8's price rule) is normalised to a space.
    ══════════════════════════════════════════════════════════════════════ */
-import { chromium } from '/opt/node22/lib/node_modules/playwright/index.mjs';
 import fs from 'fs'; import http from 'http'; import path from 'path';
+import { fileURLToPath } from 'url';
+/* the same two overrides audit.js reads: where Playwright lives, and which Chromium it drives */
+const { chromium } = await import((process.env.PW || '/opt/node22/lib/node_modules/playwright') + '/index.mjs');
 
-const ROOT = '/home/user/glasai';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FIX = path.join(ROOT, '.audit/fixtures'), NM = path.join(ROOT, '.audit/node_modules');
 const MIME = { '.html': 'text/html; charset=utf-8', '.mp3': 'audio/mpeg' };
 const srv = http.createServer((q, r) => {
+  /* the host's own analytics route — it exists only on Vercel, so the harness answers for it */
+  if (q.url.split('?')[0] === '/_vercel/insights/script.js') { r.writeHead(200, { 'content-type': 'text/javascript; charset=utf-8' }); r.end(''); return; }
   const f = path.join(ROOT, q.url === '/' ? 'index.html' : q.url.split('?')[0]);
   if (!fs.existsSync(f)) { r.writeHead(404); r.end(); return; }
   const size = fs.statSync(f).size, type = MIME[path.extname(f)] || 'application/octet-stream';
@@ -59,7 +63,7 @@ const EXPECT = {
   feats: [
     ['Zakazivanje termina', 'Direktna sinhronizacija sa Google kalendarom.'],
     ['Odgovori na česta pitanja', 'Radno vreme, cene, lokacija, priprema za pregled — agent zna vaš biznis.'],
-    ['Usklađen sa zakonom', 'Agent u prvoj rečenici kaže da je veštačka inteligencija i da se poziv snima. Pozivalac u svakom trenutku može da traži čoveka.'],
+    ['Iskren prema pozivaocu', 'Agent u prvoj rečenici kaže da je veštačka inteligencija i da se poziv snima. Pozivalac u svakom trenutku može da traži čoveka.'],
     ['Prebacivanje na čoveka', 'Dovoljno je da pozivalac kaže „operater”. Hitne i složene pozive prosleđuje vama, sa kratkim rezimeom razgovora.'],
     ['Radi non-stop', 'Noć, vikend, praznik, gužva — svaki poziv dobije odgovor.'],
     ['Snimci i izveštaji', 'Transkript svakog razgovora i nedeljni pregled: koliko poziva, koliko termina.']
@@ -88,29 +92,30 @@ const EXPECT = {
 
   priceH2: 'Jednostavno kao i sam agent.',
   prices: [
-    ['Starter', '99 €', '/ mesečno', ['Do 200 poziva mesečno', 'Zakazivanje termina', 'Prebacivanje na čoveka', 'Osnovni izveštaji'], 'Započni'],
-    ['Professional', '199 €', '/ mesečno', ['Do 600 poziva mesečno', 'Sve iz Starter paketa', 'Prilagođena skripta i ton', 'Prioritetna podrška'], 'Zakaži demo'],
-    ['Enterprise', 'Po dogovoru', '', ['Neograničeni pozivi', 'Više lokacija', 'Integracije po meri', 'Ugovor o nivou usluge (SLA)'], 'Kontaktiraj nas']
+    ['Starter', '99 €', '/ mesečno', ['300 minuta razgovora mesečno', 'Zakazivanje termina', 'Prebacivanje na čoveka', 'Osnovni izveštaji'], 'Započni'],
+    ['Professional', '199 €', '/ mesečno', ['700 minuta razgovora mesečno', 'Sve iz Starter paketa', 'Prilagođena skripta i ton', 'Prioritetna podrška'], 'Zakaži demo'],
+    ['Enterprise', 'Po dogovoru', '', ['Minuti po dogovoru', 'Više lokacija', 'Integracije po meri', 'Ugovor o nivou usluge (SLA)'], 'Kontaktiraj nas']
   ],
-  priceBadge: 'Najpopularniji',
-  priceNote: 'Podešavanje za sedam dana. Bez ugovorne obaveze — otkažite bilo kad.',
+  priceBadge: 'Preporučujemo',
+  /* minutes, not calls: a long call costs more than a short one, and the plan now says what it holds */
+  priceNote: 'Prvih 14 dana besplatno, do 100 minuta. Dodatni minut 0,35 €. Bez ugovorne obaveze — otkažite bilo kad.',
 
   faqH2: 'Česta pitanja',
   faq: [
-    ['Da li agent kaže da je veštačka inteligencija?', 'Da, na početku svakog poziva. To je zakonska obaveza i mi je ne zaobilazimo. U praksi ne smeta — ljudi žele brz odgovor i termin, a ne da pogađaju s kim razgovaraju.'],
+    ['Da li agent kaže da je veštačka inteligencija?', 'Da, na početku svakog poziva. To je naše pravilo i ne zaobilazimo ga. U praksi ne smeta — ljudi žele brz odgovor i termin, a ne da pogađaju s kim razgovaraju.'],
     ['Da li agent zvuči robotski?', 'Koristi najnoviju generaciju glasovne sinteze za srpski jezik — prirodne pauze, intonaciju i naglasak. Poslušajte demo i procenite sami.'],
     ['Šta ako agent ne zna odgovor?', 'Iskreno kaže da će proveriti, zapiše poruku ili odmah prebaci poziv na vas — nikada ne izmišlja.'],
     ['Mogu li da tražim da razgovaram sa čovekom?', 'U svakom trenutku. Dovoljno je reći „operater” i poziv ide na vaš broj.'],
     ['Kako se povezuje sa mojim kalendarom?', 'Radi sa Google kalendarom. Celo podešavanje radimo mi.'],
     ['Da li radi na hrvatskom i bosanskom?', 'Da. Razume i odgovara na sva tri jezika i prilagođava se sagovorniku.'],
     ['Koliko traje podešavanje?', 'Obično pet do sedam dana od prvog razgovora do prvog primljenog poziva.'],
-    ['Šta se dešava sa snimcima razgovora?', 'Čuvaju se bezbedno i dostupni su samo vama, u skladu sa propisima o zaštiti podataka o ličnosti.']
+    ['Šta se dešava sa snimcima razgovora?', 'Snimke i transkripte vidite vi i mi, radi podrške. Obrađuje ih servis ElevenLabs, a rok čuvanja dogovaramo sa vama, u skladu sa propisima o zaštiti podataka o ličnosti.']
   ],
 
   ctaH2: 'Čujte ga uživo.',
   ctaSub: 'Zakažite razgovor od petnaest minuta — pokazaćemo vam kako zvuči vaš budući agent i koliko poziva mesečno propuštate.',
   /* the contact section: the client's address, and the words on the laptop's screen */
-  kontakt: { eyebrow: 'KONTAKT', h3: 'Pišite nam.', mail: 'support@glasai.online', copy: 'Kopiraj adresu', copied: 'Kopirano' },
+  kontakt: { eyebrow: 'KONTAKT', h3: 'Pišite nam.', mail: 'support@glasai.online', href: 'mailto:support@glasai.online?subject=GLAS%20AI%20demo&body=Zdravo%2C%0D%0A%0D%0Azanima%20me%20GLAS%20AI.%0D%0A%0D%0AFirma%3A%20%0D%0ATelefon%3A%20%0D%0AKada%20mi%20odgovara%20poziv%3A%20', copy: 'Kopiraj adresu', copied: 'Kopirano' },
 
   footerNav: ['Kako radi', 'Mogućnosti', 'Glas', 'Cene', 'Kontakt'],
   footerLegal: 'Agent na početku svakog poziva najavljuje da je veštačka inteligencija.',
@@ -124,7 +129,7 @@ const EXPECT = {
     ['Pozivalac', 'Može, sreda je super.'],
     ['Agent', 'Zakazano — sreda u 14.00. Ponoviću: sreda, četrnaest časova. Prijatan dan!']
   ],
-  phone: ['Dolazni poziv', 'AI AGENT AKTIVAN', 'zakonska najava', 'Termin zakazan', 'Sreda · 14.00', 'Upisano u kalendar'],
+  phone: ['Dolazni poziv', 'AI AGENT AKTIVAN', 'obavezna najava', 'Termin zakazan', 'Sreda · 14.00', 'Upisano u kalendar'],
   playLabel: 'Poslušaj agenta'   /* DEMO_AUDIO is set, so the player is live */
 };
 
@@ -151,7 +156,7 @@ function ok(label, cond, detail) {
 }
 
 const fontCss = fs.readFileSync(path.join(FIX, 'fonts.css'), 'utf8');
-const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
+const b = await chromium.launch({ executablePath: process.env.PW_EXE || '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
 const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
 await ctx.route(/fonts\.googleapis\.com/, r => r.fulfill({ status: 200, contentType: 'text/css', body: fontCss }));
 await ctx.route(/fonts\.gstatic\.com/, r => { const f = path.join(FIX, 'gstatic', r.request().url().replace('https://fonts.gstatic.com/', '').replace(/\//g, '_')); r.fulfill({ status: 200, contentType: 'font/woff2', body: fs.readFileSync(f) }); });
@@ -252,7 +257,7 @@ eq('kontakt h2', await T1('#kontakt h2'), EXPECT.ctaH2);
 eq('kontakt sub', await T1('#kontakt .lede'), EXPECT.ctaSub);
 eq('kontakt: the screen\'s heading', await T1('.lap-title'), EXPECT.kontakt.h3);
 eq('kontakt: the address, as text', await T1('#lap-mail'), EXPECT.kontakt.mail);
-ok('kontakt: the address is a mailto link to itself', (await page.getAttribute('#lap-mail', 'href')) === 'mailto:' + EXPECT.kontakt.mail);
+ok('kontakt: the address is a mailto link to itself, opening a message that asks for what a reply needs', (await page.getAttribute('#lap-mail', 'href')) === EXPECT.kontakt.href && EXPECT.kontakt.href.startsWith('mailto:' + EXPECT.kontakt.mail + '?'), await page.getAttribute('#lap-mail', 'href'));
 eq('kontakt: the copy button', await T1('#lap-copy-idle'), EXPECT.kontakt.copy);
 eq('kontakt: the copied label', await T1('#lap-copy-done'), EXPECT.kontakt.copied);
 ok('kontakt: the copied label is out of the button\'s name until it is true', (await page.$eval('#lap-copy', e => e.textContent.replace(/\s+/g, ' ').trim())) === EXPECT.kontakt.copy + ' ' + EXPECT.kontakt.copied && (await page.$eval('#lap-copy-done', e => getComputedStyle(e).visibility)) === 'hidden');
@@ -323,7 +328,9 @@ const DECEPTION = [
 ];
 const hits = DECEPTION.filter(re => re.test(html)).map(String);
 ok('no claim implies callers are deceived', hits.length === 0, hits.join(' '));
-ok('the AI disclosure is stated in the FAQ', /Da, na po(č|c)etku svakog poziva\. To je zakonska obaveza/.test(html));
+ok('the AI disclosure is stated in the FAQ', /Da, na po(č|c)etku svakog poziva\. To je na(š|s)e pravilo/.test(html));
+ok('no claim that the law requires the announcement — in Serbia it does not yet', !/zakonska (obaveza|najava)|Uskla(đ|dj)en sa zakonom/i.test(html));
+ok('nothing says a plan is the most popular before there are customers to make it so', !/Najpopularniji/i.test(html));
 ok('the AI disclosure is stated in the footer', /Agent na po(č|c)etku svakog poziva najavljuje da je ve(š|s)ta(č|c)ka inteligencija\./.test(html));
 ok('talk: the state labels exist only in the script, verbatim', /"Povezujem…"/.test(html) && /"Slušam"/.test(html));
 ok('talk: no SMS anywhere in the file — markup, comments, meta, script', !/sms/i.test(html));
