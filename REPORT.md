@@ -1749,3 +1749,49 @@ Run for this round, on Chromium 1243: the content round 109/109;
 demo block (terms → control lands in a single frame), and it fails the same
 way on the unchanged page in this sandbox — a frame-timing check, not a change
 in the block, which this round does not touch.
+
+---
+
+## 12 · December 2026 — the form the page was waiting for
+
+The last round ended on „an on-page form still needs somewhere to post to”.
+It has somewhere now: the client's own mailbox at support@glasai.online is
+live, and a form service forwards to it.
+
+1. **Three fields beside the laptop.** The firm, an address, a phone number
+   that may be left empty, and one button — „Zatraži demo”. It sits under the
+   contact section's copy, so a visitor with no mail client behind the address
+   still has a way to write. The laptop keeps the address and its copy button;
+   nothing was taken away.
+2. **Where it posts.** As JSON to Web3Forms (`api.web3forms.com/submit`),
+   which forwards the message to the mailbox. The access key in the hidden
+   field is the form's public id — it is meant to be in the page, and it reads
+   nothing back. The service is named in the note under the button, because a
+   visitor's address passes through it. With no script the form posts the
+   plain way, to the same place.
+3. **It says only what it knows.** „Šaljemo…” while it waits; a thank-you and
+   empty fields once the service has taken the message; and on any failure —
+   refused, unreachable, an answer that is not JSON — one line that names the
+   address, with what was typed left where it was. A second press while it is
+   sending sends nothing.
+4. **The laptop stays where it stood.** The copy column is now the taller of
+   the two, and a laptop centred against it sat low enough that a plan's
+   button landed on a lid still opening (round 15 caught it). It keeps to the
+   top of the row, level with the heading, as before.
+5. **No `role="status"`.** The form's line is a plain `aria-live` element,
+   like the page's other two; round 10 holds that, and its label now says
+   „the live regions” rather than counting them.
+
+New in the harness: `.audit/ask-check.mjs` answers for the form service three
+ways — it took the message, it refused it, it could not be reached — and so
+never posts a real inquiry; the content round holds the form's words and its
+endpoint, and fails on a placeholder key.
+
+Not done here, and why: the form has not been sent for real from this
+sandbox, which cannot reach the form service — the first real message is the
+client's own, from the live page. A privacy page still waits on the firm's
+registry numbers; until then the note under the button says what happens to
+what is typed.
+
+Run for this round, on Chromium 1243: the content round 118/118; the form
+round 20/20; `audit.js --quick` 287/287; `html-validate` clean.
