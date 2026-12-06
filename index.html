@@ -1516,6 +1516,34 @@ html:not(.js) .faq-panel > div,
 }
 .contact-copy { display: flex; flex-direction: column; gap: var(--stack-md); }
 .contact .lede { max-width: 44ch; }
+/* The question, asked on the page: three fields and one button, for the
+   visitor with no mail client behind the address on the laptop. The fields
+   are 16px at the least — iOS zooms into anything smaller — and the note
+   under the button says where what is typed goes. */
+.ask { display: grid; gap: var(--stack-sm); max-width: 27rem; }
+.ask-field { display: grid; gap: 0.4rem; }
+.ask-field label {
+  font-family: var(--f-mono); font-size: var(--t-xs);
+  letter-spacing: var(--track-mono); text-transform: uppercase;
+  color: var(--muted-hi);
+}
+.ask-field input {
+  width: 100%; min-height: 3rem; padding: 0.7em 0.9em;
+  font-size: max(1rem, var(--t-base));
+  background: var(--ink-2);
+  border: 1px solid var(--line-hard); border-radius: var(--r-sm);
+  transition: border-color var(--d-micro) var(--ease);
+}
+.ask-field input:focus-visible { border-color: var(--signal); }
+@media (hover: hover) and (pointer: fine) { .ask-field input:hover { border-color: var(--signal); } }
+.ask .btn { justify-self: start; min-height: 3rem; margin-top: 0.25rem; }
+.ask .btn[aria-disabled="true"] { opacity: 0.6; cursor: progress; }
+.ask-note, .ask-status { font-size: var(--t-sm); line-height: 1.55; max-width: 44ch; }
+.ask-note { color: var(--muted-hi); }
+.ask-status { color: var(--text); }
+.ask-status:empty { display: none; }
+.ask-status[data-state="ok"] { color: var(--confirm); }
+.ask-status[data-state="fail"] { color: var(--signal-hi); }
 @media (min-width: 1024px) {
   .contact-inner {
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr);
@@ -1529,6 +1557,10 @@ html:not(.js) .faq-panel > div,
    edge of a phone or, at the widths where the page margin is thin, by the
    edge of the window. */
 .laptop-col { min-width: 0; container-type: inline-size; padding-inline: 4%; }
+/* Beside the form the copy column is the taller one. The laptop keeps to the
+   top of the row, level with the heading, where it stood when it was the
+   taller: a visitor sent here by a plan's button still finds it open. */
+@media (min-width: 1024px) { .laptop-col { align-self: start; } }
 @media (min-width: 1024px) and (max-width: 1320px) { .laptop-col { padding-inline: 2% 8%; } }
 @media (min-width: 1321px) { .laptop-col { padding-inline: 0; } }
 
@@ -2399,6 +2431,27 @@ html:not(.js) .faq-panel > div,
         <h2 data-lines>Čujte ga uživo.</h2>
       </div>
       <p class="lede" data-reveal data-lines>Zakažite razgovor od petnaest minuta — pokazaćemo vam kako zvuči vaš budući agent i koliko poziva mesečno propuštate.</p>
+      <!-- ── the question, asked on the page: it reaches the same address ── -->
+      <form class="ask" id="ask" action="https://api.web3forms.com/submit" method="POST" data-reveal>
+        <input type="hidden" name="access_key" value="f27b49de-850e-4852-b80b-fb9569b389af">
+        <input type="hidden" name="subject" value="Upit sa sajta glasai.online">
+        <input type="checkbox" name="botcheck" tabindex="-1" hidden>
+        <div class="ask-field">
+          <label for="ask-firma">Firma ili ordinacija</label>
+          <input id="ask-firma" name="firma" type="text" autocomplete="organization" maxlength="120" required>
+        </div>
+        <div class="ask-field">
+          <label for="ask-mejl">Mejl adresa</label>
+          <input id="ask-mejl" name="email" type="email" autocomplete="email" inputmode="email" maxlength="160" required>
+        </div>
+        <div class="ask-field">
+          <label for="ask-telefon">Telefon (nije obavezno)</label>
+          <input id="ask-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" maxlength="40">
+        </div>
+        <button class="btn btn--primary" id="ask-send" type="submit">Zatraži demo</button>
+        <p class="ask-note">Odgovaramo u roku od jednog radnog dana. Podatke koristimo samo da vam odgovorimo na ovaj upit, a do nas ih prenosi servis Web3Forms.</p>
+        <p class="ask-status" id="ask-status" aria-live="polite"></p>
+      </form>
     </div>
 
     <!-- ── the laptop ── -->
@@ -4153,6 +4206,53 @@ function initContact() {
   keep(function () { clearTimeout(hold); rest(); });
 }
 
+/* ═══ 2c · KONTAKT — the question, asked on the page ═══════════════════════
+   Three fields, posted as JSON to the form service that forwards them to the
+   same address the laptop shows. The page says only what it knows: sending,
+   arrived, or failed — and a failure names the address, so nobody is left
+   with a form that ate their message. With no script the form still posts,
+   the plain way, to the same place. The hidden box is the service's own trap
+   for scripts that tick everything. */
+var ASK_URL = "https://api.web3forms.com/submit";
+var ASK_SENDING = "Šaljemo…";
+var ASK_OK = "Hvala, upit je stigao. Javljamo se u roku od jednog radnog dana.";
+var ASK_FAIL = "Slanje nije uspelo. Pišite nam na support@glasai.online.";
+function initAsk() {
+  var form = $("#ask"), status = $("#ask-status"), btn = $("#ask-send");
+  if (!form || !status || !btn || typeof window.fetch !== "function") return;
+  var busy = false, alive = true;
+  function say(state, text) {
+    if (state) status.setAttribute("data-state", state); else status.removeAttribute("data-state");
+    status.textContent = text;
+  }
+  function rest() { busy = false; btn.removeAttribute("aria-disabled"); }
+  on(form, "submit", function (e) {
+    e.preventDefault();
+    if (busy) return;
+    var data = {}, els = form.elements, i, el;
+    for (i = 0; i < els.length; i++) {
+      el = els[i];
+      if (!el.name) continue;
+      if (el.type === "checkbox") { if (el.checked) data[el.name] = "true"; }
+      else data[el.name] = String(el.value).trim();
+    }
+    busy = true; btn.setAttribute("aria-disabled", "true");
+    say("busy", ASK_SENDING);
+    window.fetch(ASK_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(data)
+    }).then(function (r) {
+      return r.json().then(function (j) { return !!(r.ok && j && j.success === true); }, function () { return false; });
+    }, function () { return false; }).then(function (ok) {
+      if (!alive) return;
+      rest();
+      if (ok) { form.reset(); say("ok", ASK_OK); } else say("fail", ASK_FAIL);
+    });
+  });
+  keep(function () { alive = false; rest(); say("", ""); });
+}
+
 /* No src → no <audio> element at all. An <audio> with an empty src throws.
    With a recording, the control is named for what it plays: the agent. The
    hero's „Poslušaj demo” is a different thing — a link that scrolls here. */
@@ -5703,6 +5803,7 @@ function boot() {
   safe("bands",       initBands);
   safe("demo-slots",  initDemoSlots);
   safe("contact",     initContact);
+  safe("ask",         initAsk);
   safe("demo-audio",  initDemoAudio);
   safe("talk",        initTalk);
   safe("nav",         initNav);

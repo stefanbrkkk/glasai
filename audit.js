@@ -826,7 +826,7 @@ const LAPTOP_ST = `(() => {
     rec(10, 'zero <img> — every visual is CSS / SVG / canvas', a.imgs === 0);
     rec(10, 'no region or article landmark anywhere — the FAQ answers and the terms box are groups, not landmarks — and nine lists', a.regions === 0 && a.articles === 0 && a.lists === 9 && a.termsRole === 'group/DIV', JSON.stringify({ regions: a.regions, articles: a.articles, lists: a.lists, terms: a.termsRole }));
     rec(10, 'every card grid names its cards: an h3 in each plan; „Za koga” and the three plan names are in the outline', a.priceH3 && ['Za koga', 'Starter', 'Professional', 'Enterprise'].every(h => a.heads.includes(h)), JSON.stringify(a.heads));
-    rec(10, 'role="status" appears nowhere — the two live regions are aria-live spans', a.statuses === 0, String(a.statuses));
+    rec(10, 'role="status" appears nowhere — the live regions are plain aria-live elements', a.statuses === 0, String(a.statuses));
     rec(10, 'the demo control is described by the idle note before anything is pressed', a.describedby === 'talk-note', a.describedby);
     rec(10, 'the gutter token computes through its max() to the same 48 px padding where the insets are zero', /^max\(clamp\(/.test(a.gut) && a.pad === '48px', JSON.stringify({ gut: a.gut, pad: a.pad }));
 

@@ -117,6 +117,15 @@ const EXPECT = {
   /* the contact section: the client's address, and the words on the laptop's screen */
   kontakt: { eyebrow: 'KONTAKT', h3: 'Pišite nam.', mail: 'support@glasai.online', href: 'mailto:support@glasai.online?subject=GLAS%20AI%20demo&body=Zdravo%2C%0D%0A%0D%0Azanima%20me%20GLAS%20AI.%0D%0A%0D%0AFirma%3A%20%0D%0ATelefon%3A%20%0D%0AKada%20mi%20odgovara%20poziv%3A%20', copy: 'Kopiraj adresu', copied: 'Kopirano' },
 
+  /* the form beside the laptop: three labels, a button, where what is typed goes, and the three things it can say */
+  ask: {
+    labels: ['Firma ili ordinacija', 'Mejl adresa', 'Telefon (nije obavezno)'],
+    send: 'Zatraži demo',
+    note: 'Odgovaramo u roku od jednog radnog dana. Podatke koristimo samo da vam odgovorimo na ovaj upit, a do nas ih prenosi servis Web3Forms.',
+    sending: 'Šaljemo…',
+    ok: 'Hvala, upit je stigao. Javljamo se u roku od jednog radnog dana.',
+    fail: 'Slanje nije uspelo. Pišite nam na support@glasai.online.'
+  },
   footerNav: ['Kako radi', 'Mogućnosti', 'Glas', 'Cene', 'Kontakt'],
   footerLegal: 'Agent na početku svakog poziva najavljuje da je veštačka inteligencija.',
   footerCopy: '© 2026 GLAS AI · Beograd',
@@ -261,6 +270,30 @@ ok('kontakt: the address is a mailto link to itself, opening a message that asks
 eq('kontakt: the copy button', await T1('#lap-copy-idle'), EXPECT.kontakt.copy);
 eq('kontakt: the copied label', await T1('#lap-copy-done'), EXPECT.kontakt.copied);
 ok('kontakt: the copied label is out of the button\'s name until it is true', (await page.$eval('#lap-copy', e => e.textContent.replace(/\s+/g, ' ').trim())) === EXPECT.kontakt.copy + ' ' + EXPECT.kontakt.copied && (await page.$eval('#lap-copy-done', e => getComputedStyle(e).visibility)) === 'hidden');
+/* the form: its words, its fields, and the one address it posts to */
+eq('ask: the three labels', (await T('#ask label')).join('|'), EXPECT.ask.labels.join('|'));
+eq('ask: the button', await T1('#ask-send'), EXPECT.ask.send);
+eq('ask: the note under the button', await T1('#ask .ask-note'), EXPECT.ask.note);
+{
+  const f = await page.evaluate(`(() => {
+    const form = document.querySelector('#ask'), q = n => form.querySelector('[name="' + n + '"]');
+    return {
+      action: form.getAttribute('action'), method: (form.getAttribute('method') || '').toUpperCase(),
+      key: q('access_key').value, keyType: q('access_key').type,
+      labelled: Array.from(form.querySelectorAll('input:not([type=hidden]):not([hidden])')).every(i => !!form.querySelector('label[for="' + i.id + '"]')),
+      required: [q('firma').required, q('email').required, q('telefon').required],
+      types: [q('firma').type, q('email').type, q('telefon').type],
+      trap: { type: q('botcheck').type, shown: getComputedStyle(q('botcheck')).display !== 'none', tab: q('botcheck').tabIndex },
+      status: document.querySelector('#ask-status').textContent, live: document.querySelector('#ask-status').getAttribute('aria-live')
+    };
+  })()`);
+  ok('ask: the form posts to the form service, and to nowhere else', f.action === 'https://api.web3forms.com/submit' && f.method === 'POST', JSON.stringify(f));
+  ok('ask: the form carries a real access key, not a placeholder', f.keyType === 'hidden' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(f.key), JSON.stringify(f.key));
+  ok('ask: every field has its label; the firm and the address are required, the phone is not', f.labelled && f.required.join() === 'true,true,false' && f.types.join() === 'text,email,tel', JSON.stringify(f));
+  ok('ask: the trap for scripts is a checkbox nobody can see or tab to', f.trap.type === 'checkbox' && !f.trap.shown && f.trap.tab === -1, JSON.stringify(f.trap));
+  ok('ask: the status line is empty until there is something to say, and is announced when there is', f.status === '' && f.live === 'polite', JSON.stringify(f));
+  ok('ask: the three things the form can say exist once each in the script, verbatim', [EXPECT.ask.sending, EXPECT.ask.ok, EXPECT.ask.fail].every(t => fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').split('"' + t + '"').length === 2));
+}
 ok('no paygate: every booking link lands on #kontakt', await page.evaluate(`Array.from(document.querySelectorAll('.price .btn, .nav-actions .btn--primary, .menu-foot .btn, .hero-cta .btn--ghost, #talk-book')).every(a => a.getAttribute('href') === '#kontakt') && document.querySelectorAll('a[href="#cta"]').length === 0`));
 ok('no „uskoro” placeholder on a live page', !/uskoro/i.test(await page.evaluate('document.body.innerText')));
 eq('footer nav', (await T('.footer-nav a')).join('|'), EXPECT.footerNav.join('|'));
@@ -365,7 +398,11 @@ const DECLARED_EXTRA = ['Preskoči na sadržaj', 'Meni', 'Snimak uskoro', 'Zaust
   /* the player's own name, once a recording exists: it plays the agent — „Poslušaj demo” is the hero link that scrolls here */
   'Poslušaj agenta',
   /* the contact section, written for the client's address: an eyebrow, a heading, the address, a button and what it says once pressed */
-  'KONTAKT', 'Pišite nam.', 'support@glasai.online', 'Kopiraj adresu', 'Kopirano', 'Adresa je kopirana.'];
+  'KONTAKT', 'Pišite nam.', 'support@glasai.online', 'Kopiraj adresu', 'Kopirano', 'Adresa je kopirana.',
+  /* the form beside it: its labels, its button, where what is typed goes, and what it says while sending, once sent, and when it could not send */
+  'Firma ili ordinacija', 'Mejl adresa', 'Telefon (nije obavezno)', 'Zatraži demo',
+  'Odgovaramo u roku od jednog radnog dana. Podatke koristimo samo da vam odgovorimo na ovaj upit, a do nas ih prenosi servis Web3Forms.',
+  'Šaljemo…', 'Hvala, upit je stigao. Javljamo se u roku od jednog radnog dana.', 'Slanje nije uspelo. Pišite nam na support@glasai.online.'];
 ok('every declared extra still exists in the file — the list is a record, not a wish',
    DECLARED_EXTRA.every(x => !/[A-Za-zčćšžđ]/.test(x) || html.includes(x)),
    DECLARED_EXTRA.filter(x => /[A-Za-zčćšžđ]/.test(x) && !html.includes(x)).join(' · '));
