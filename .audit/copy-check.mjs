@@ -98,7 +98,7 @@ const EXPECT = {
   ],
   priceBadge: 'Preporučujemo',
   /* minutes, not calls: a long call costs more than a short one, and the plan now says what it holds */
-  priceNote: 'Prvih 14 dana besplatno, do 100 minuta. Dodatni minut 0,35 €. Bez ugovorne obaveze — otkažite bilo kad.',
+  priceNote: 'Demo razgovor je besplatan. Proba od 14 dana na vašem broju, do 100 minuta, košta 2.000 dinara za podešavanje, a taj iznos odbijamo od prve pretplate ako nastavite. Dodatni minut 0,35 €. Bez ugovorne obaveze — otkažite bilo kad.',
 
   faqH2: 'Česta pitanja',
   faq: [
