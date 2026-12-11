@@ -129,6 +129,7 @@ const EXPECT = {
   footerNav: ['Kako radi', 'Mogućnosti', 'Glas', 'Cene', 'Kontakt'],
   footerLegal: 'Agent na početku svakog poziva najavljuje da je veštačka inteligencija.',
   footerCopy: '© 2026 GLAS AI · Beograd',
+  footerCompany: 'GLAS AI je usluga firme Studio Planeta, Otona Župančiča 32g, Novi Beograd · MB 62425164 · PIB 106997367',
 
   /* §6 · the transcript, verbatim */
   transcript: [
@@ -299,6 +300,7 @@ ok('no „uskoro” placeholder on a live page', !/uskoro/i.test(await page.eval
 eq('footer nav', (await T('.footer-nav a')).join('|'), EXPECT.footerNav.join('|'));
 eq('footer legal line', await T1('.footer-legal p'), EXPECT.footerLegal);
 eq('footer copyright', await T1('.footer-mark'), EXPECT.footerCopy);
+eq('footer company', await T1('.footer-company'), EXPECT.footerCompany);
 
 /* the phone */
 eq('transcript speakers', (await T('.ph-who')).join('|'), EXPECT.transcript.map(t => t[0]).join('|'));
