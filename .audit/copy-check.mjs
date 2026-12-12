@@ -36,9 +36,9 @@ const base = 'http://127.0.0.1:' + srv.address().port;
 const EXPECT = {
   nav:        ['Kako radi', 'Mogućnosti', 'Glas', 'Cene', 'Pitanja'],
   navCta:     'Zakaži demo',
-  eyebrow:    'AI GLASOVNI AGENT — SRBIJA · HRVATSKA · BIH',
+  eyebrow:    'AI RECEPCIJA ZA AGENCIJE ZA NEKRETNINE I ORDINACIJE',
   h1:         'Nijedan poziv ne ostaje bez odgovora.',
-  heroSub:    'AI agent koji se javlja za dve sekunde, vodi razgovor prirodnim srpskim jezikom i zakazuje termine direktno u vaš kalendar — 24 sata dnevno, sedam dana u nedelji.',
+  heroSub:    'Kupac zove za oglas dok ste na razgledanju, pacijent zove dok ste kod pacijenta. Agent se javlja na srpskom, odgovara na pitanja i upisuje razgledanje ili termin direktno u vaš kalendar — 24 sata dnevno.',
   heroCta:    ['Poslušaj demo', 'Zakaži razgovor'],
   microstats: ['manje od 2 s do javljanja', '24/7 dostupan', '0 propuštenih poziva'],
 
@@ -88,7 +88,7 @@ const EXPECT = {
     cardBtn: 'Zakaži razgovor'
   },
 
-  marquee: 'Stomatološke ordinacije · Frizerski i kozmetički saloni · Auto servisi · Privatne klinike · Fizioterapeuti · Agencije za nekretnine · Restorani · Advokatske kancelarije ·',
+  marquee: 'Agencije za nekretnine · Stomatološke ordinacije · Privatne klinike · Frizerski i kozmetički saloni · Auto servisi · Fizioterapeuti · Restorani · Advokatske kancelarije ·',
 
   priceH2: 'Jednostavno kao i sam agent.',
   prices: [
@@ -98,7 +98,8 @@ const EXPECT = {
   ],
   priceBadge: 'Preporučujemo',
   /* minutes, not calls: a long call costs more than a short one, and the plan now says what it holds */
-  priceNote: 'Demo razgovor je besplatan. Proba od 14 dana na vašem broju, do 100 minuta, košta 2.000 dinara za podešavanje, a taj iznos odbijamo od prve pretplate ako nastavite. Dodatni minut 0,35 €. Bez ugovorne obaveze — otkažite bilo kad.',
+  priceOffer: 'Za prvih 5 agencija i prvih 5 ordinacija: prva dva meseca 29 € mesečno i 400 dinara po zakazanom terminu ili razgledanju, najviše 149 € mesečno (do 300 minuta). Posle 60 dana birate šta vam je povoljnije: plaćanje po rezultatu ili Starter.',
+  priceNote: 'Demo razgovor je besplatan. Proba od 14 dana na vašem broju, do 100 minuta, košta 2.000 dinara za podešavanje, a taj iznos odbijamo od prve pretplate ako nastavite. Ako asistent za 14 dana ne zakaže nijedan termin ni razgledanje, vraćamo vam 2.000 dinara. Dodatni minut 0,35 €. Bez ugovorne obaveze — otkažite bilo kad.',
 
   faqH2: 'Česta pitanja',
   faq: [
@@ -254,6 +255,7 @@ for (let i = 0; i < 3; i++) {
   eq(`plan ${i + 1} button`, await page.$eval(`.price:nth-of-type(${i + 1}) .btn`, e => e.textContent), EXPECT.prices[i][4]);
 }
 eq('pricing note', await T1('.price-note'), EXPECT.priceNote);
+eq('pricing launch offer', await T1('.price-offer'), EXPECT.priceOffer);
 ok('prices use a non-breaking space before €', (await page.$$eval('.price-fig', es => es.map(e => e.textContent))).filter(t => /€/.test(t)).every(t => / €/.test(t)));
 
 /* faq */
