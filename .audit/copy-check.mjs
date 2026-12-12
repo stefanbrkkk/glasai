@@ -98,8 +98,7 @@ const EXPECT = {
   ],
   priceBadge: 'Preporučujemo',
   /* minutes, not calls: a long call costs more than a short one, and the plan now says what it holds */
-  priceOffer: 'Za prvih 5 agencija i prvih 5 ordinacija: prva dva meseca 29 € mesečno i 400 dinara po zakazanom terminu ili razgledanju, najviše 149 € mesečno (do 300 minuta). Posle 60 dana birate šta vam je povoljnije: plaćanje po rezultatu ili Starter.',
-  priceNote: 'Demo razgovor je besplatan. Proba od 14 dana na vašem broju, do 100 minuta, košta 2.000 dinara za podešavanje, a taj iznos odbijamo od prve pretplate ako nastavite. Ako asistent za 14 dana ne zakaže nijedan termin ni razgledanje, vraćamo vam 2.000 dinara. Dodatni minut 0,35 €. Bez ugovorne obaveze — otkažite bilo kad.',
+  priceNote: 'Demo razgovor je besplatan. Proba od 14 dana na vašem broju, do 100 minuta, košta 20 €, a taj iznos odbijamo od prve pretplate ako nastavite. Dodatni minut 0,35 €. Bez ugovorne obaveze — otkažite bilo kad.',
 
   faqH2: 'Česta pitanja',
   faq: [
@@ -255,7 +254,6 @@ for (let i = 0; i < 3; i++) {
   eq(`plan ${i + 1} button`, await page.$eval(`.price:nth-of-type(${i + 1}) .btn`, e => e.textContent), EXPECT.prices[i][4]);
 }
 eq('pricing note', await T1('.price-note'), EXPECT.priceNote);
-eq('pricing launch offer', await T1('.price-offer'), EXPECT.priceOffer);
 ok('prices use a non-breaking space before €', (await page.$$eval('.price-fig', es => es.map(e => e.textContent))).filter(t => /€/.test(t)).every(t => / €/.test(t)));
 
 /* faq */
