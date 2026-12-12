@@ -36,9 +36,9 @@ const base = 'http://127.0.0.1:' + srv.address().port;
 const EXPECT = {
   nav:        ['Kako radi', 'Mogućnosti', 'Glas', 'Cene', 'Pitanja'],
   navCta:     'Zakaži demo',
-  eyebrow:    'AI GLASOVNI AGENT — SRBIJA · HRVATSKA · BIH',
+  eyebrow:    'AI RECEPCIJA ZA AGENCIJE ZA NEKRETNINE I ORDINACIJE',
   h1:         'Nijedan poziv ne ostaje bez odgovora.',
-  heroSub:    'AI agent koji se javlja za dve sekunde, vodi razgovor prirodnim srpskim jezikom i zakazuje termine direktno u vaš kalendar — 24 sata dnevno, sedam dana u nedelji.',
+  heroSub:    'Kupac zove za oglas dok ste na razgledanju, pacijent zove dok ste kod pacijenta. Agent se javlja na srpskom, odgovara na pitanja i upisuje razgledanje ili termin direktno u vaš kalendar — 24 sata dnevno.',
   heroCta:    ['Poslušaj demo', 'Zakaži razgovor'],
   microstats: ['manje od 2 s do javljanja', '24/7 dostupan', '0 propuštenih poziva'],
 
@@ -88,7 +88,7 @@ const EXPECT = {
     cardBtn: 'Zakaži razgovor'
   },
 
-  marquee: 'Stomatološke ordinacije · Frizerski i kozmetički saloni · Auto servisi · Privatne klinike · Fizioterapeuti · Agencije za nekretnine · Restorani · Advokatske kancelarije ·',
+  marquee: 'Agencije za nekretnine · Stomatološke ordinacije · Privatne klinike · Frizerski i kozmetički saloni · Auto servisi · Fizioterapeuti · Restorani · Advokatske kancelarije ·',
 
   priceH2: 'Jednostavno kao i sam agent.',
   prices: [
@@ -98,7 +98,7 @@ const EXPECT = {
   ],
   priceBadge: 'Preporučujemo',
   /* minutes, not calls: a long call costs more than a short one, and the plan now says what it holds */
-  priceNote: 'Demo razgovor je besplatan. Proba od 14 dana na vašem broju, do 100 minuta, košta 2.000 dinara za podešavanje, a taj iznos odbijamo od prve pretplate ako nastavite. Dodatni minut 0,35 €. Bez ugovorne obaveze — otkažite bilo kad.',
+  priceNote: 'Demo razgovor je besplatan. Proba od 14 dana na vašem broju, do 100 minuta, košta 20 €, a taj iznos odbijamo od prve pretplate ako nastavite. Dodatni minut 0,35 €. Bez ugovorne obaveze — otkažite bilo kad.',
 
   faqH2: 'Česta pitanja',
   faq: [
@@ -129,6 +129,7 @@ const EXPECT = {
   footerNav: ['Kako radi', 'Mogućnosti', 'Glas', 'Cene', 'Kontakt'],
   footerLegal: 'Agent na početku svakog poziva najavljuje da je veštačka inteligencija.',
   footerCopy: '© 2026 GLAS AI · Beograd',
+  footerCompany: 'GLAS AI je usluga firme Studio Planeta, Otona Župančiča 32g, Novi Beograd · MB 62425164 · PIB 106997367',
 
   /* §6 · the transcript, verbatim */
   transcript: [
@@ -299,6 +300,7 @@ ok('no „uskoro” placeholder on a live page', !/uskoro/i.test(await page.eval
 eq('footer nav', (await T('.footer-nav a')).join('|'), EXPECT.footerNav.join('|'));
 eq('footer legal line', await T1('.footer-legal p'), EXPECT.footerLegal);
 eq('footer copyright', await T1('.footer-mark'), EXPECT.footerCopy);
+eq('footer company', await T1('.footer-company'), EXPECT.footerCompany);
 
 /* the phone */
 eq('transcript speakers', (await T('.ph-who')).join('|'), EXPECT.transcript.map(t => t[0]).join('|'));
