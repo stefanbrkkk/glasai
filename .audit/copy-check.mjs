@@ -35,11 +35,11 @@ const base = 'http://127.0.0.1:' + srv.address().port;
 /* ─── §8 · verbatim copy, transcribed straight from the brief ────────────── */
 const EXPECT = {
   nav:        ['Kako radi', 'Mogućnosti', 'Glas', 'Cene', 'Pitanja'],
-  navCta:     'Zakaži demo',
+  navCta:     'Zatražite probu',
   eyebrow:    'AI RECEPCIJA ZA AGENCIJE ZA NEKRETNINE I ORDINACIJE',
   h1:         'Nijedan poziv ne ostaje bez odgovora.',
   heroSub:    'Kupac zove za oglas dok ste na razgledanju, pacijent zove dok ste kod pacijenta. Agent se javlja na srpskom, odgovara na pitanja i upisuje razgledanje ili termin direktno u vaš kalendar — 24 sata dnevno.',
-  heroCta:    ['Poslušaj demo', 'Zatraži probu'],
+  heroCta:    ['Poslušajte demo', 'Zatražite probu'],
   microstats: ['manje od 2 s do javljanja', '24/7 dostupan', '0 propuštenih poziva'],
 
   problemEyebrow: 'PROBLEM',
@@ -76,7 +76,7 @@ const EXPECT = {
   voiceCap: 'Isti opseg koji propušta svaka telefonska veza.',
   /* the live demo — the client's copy for it, exactly */
   talk: {
-    start: 'Razgovaraj sa agentom',
+    start: 'Razgovarajte sa agentom',
     note:  'Govorite naglas — agent odgovara na srpskom. Traje četrdeset sekundi.',
     connecting: 'Povezujem…',
     /* the two lines written once the demo's copy was delegated: the note for the wait, and what the microphone is for */
@@ -85,16 +85,16 @@ const EXPECT = {
     live: 'Slušam',
     cardH: 'Demo je gotov.',
     cardP: 'Za probu na vašem broju ostavite mejl ispod.',
-    cardBtn: 'Zatraži probu'
+    cardBtn: 'Zatražite probu'
   },
 
   marquee: 'Agencije za nekretnine · Stomatološke ordinacije · Privatne klinike · Frizerski i kozmetički saloni · Auto servisi · Fizioterapeuti · Restorani · Advokatske kancelarije ·',
 
   priceH2: 'Jednostavno kao i sam agent.',
   prices: [
-    ['Starter', '99 €', '/ mesečno', ['300 minuta razgovora mesečno', 'Zakazivanje termina', 'Prebacivanje na čoveka', 'Osnovni izveštaji'], 'Započni'],
-    ['Professional', '199 €', '/ mesečno', ['700 minuta razgovora mesečno', 'Sve iz Starter paketa', 'Prilagođena skripta i ton', 'Prioritetna podrška'], 'Zakaži demo'],
-    ['Enterprise', 'Po dogovoru', '', ['Minuti po dogovoru', 'Više lokacija', 'Integracije po meri', 'Ugovor o nivou usluge (SLA)'], 'Kontaktiraj nas']
+    ['Starter', '99 €', '/ mesečno', ['300 minuta razgovora mesečno', 'Zakazivanje termina', 'Prebacivanje na čoveka', 'Osnovni izveštaji'], 'Zatražite probu'],
+    ['Professional', '199 €', '/ mesečno', ['700 minuta razgovora mesečno', 'Sve iz Starter paketa', 'Prilagođena skripta i ton', 'Prioritetna podrška'], 'Zatražite probu'],
+    ['Enterprise', 'Po dogovoru', '', ['Minuti po dogovoru', 'Više lokacija', 'Integracije po meri', 'Ugovor o nivou usluge (SLA)'], 'Pišite nam']
   ],
   priceBadge: 'Preporučujemo',
   /* minutes, not calls: a long call costs more than a short one, and the plan now says what it holds */
@@ -112,15 +112,15 @@ const EXPECT = {
     ['Šta se dešava sa snimcima razgovora?', 'Snimke i transkripte vidite vi i mi, radi podrške. Obrađuje ih servis ElevenLabs, a rok čuvanja dogovaramo sa vama, u skladu sa propisima o zaštiti podataka o ličnosti.']
   ],
 
-  ctaH2: 'Čujte ga uživo.',
+  ctaH2: 'Zatražite probu.',
   ctaSub: 'Ostavite mejl — šaljemo predračun za probu od 20 € i kratak upitnik za podešavanje. Bez poziva i sastanka, osim ako ga sami zatražite.',
   /* the contact section: the client's address, and the words on the laptop's screen */
-  kontakt: { eyebrow: 'KONTAKT', h3: 'Pišite nam.', mail: 'support@glasai.online', href: 'mailto:support@glasai.online?subject=GLAS%20AI%20demo&body=Zdravo%2C%0D%0A%0D%0Azanima%20me%20GLAS%20AI.%0D%0A%0D%0AFirma%3A%20%0D%0ATelefon%3A%20%0D%0AKada%20mi%20odgovara%20poziv%3A%20', copy: 'Kopiraj adresu', copied: 'Kopirano' },
+  kontakt: { eyebrow: 'KONTAKT', h3: 'Pišite nam.', mail: 'support@glasai.online', href: 'mailto:support@glasai.online?subject=Pitanje%20za%20GLAS%20AI&body=Zdravo%2C%0D%0A%0D%0Azanima%20me%20GLAS%20AI.%0D%0A%0D%0AFirma%3A%20%0D%0ASajt%3A%20%0D%0APitanje%3A%20', copy: 'Kopirajte adresu', copied: 'Kopirano' },
 
   /* the form beside the laptop: three labels, a button, where what is typed goes, and the three things it can say */
   ask: {
     labels: ['Firma ili ordinacija', 'Mejl adresa', 'Telefon (nije obavezno)'],
-    send: 'Zatraži probu',
+    send: 'Zatražite probu',
     note: 'Odgovaramo u roku od jednog radnog dana. Podatke koristimo samo da vam odgovorimo na ovaj upit, a do nas ih prenosi servis Web3Forms.',
     sending: 'Šaljemo…',
     ok: 'Hvala, upit je stigao. Javljamo se u roku od jednog radnog dana.',
@@ -144,7 +144,7 @@ const EXPECT = {
     ['Agent', 'Zakazano — sreda u 14.00. Ponoviću: sreda, četrnaest časova. Prijatan dan!']
   ],
   phone: ['Dolazni poziv', 'AI AGENT AKTIVAN', 'obavezna najava', 'Termin zakazan', 'Sreda · 14.00', 'Upisano u kalendar'],
-  playLabel: 'Poslušaj agenta'   /* DEMO_AUDIO is set, so the player is live */
+  playLabel: 'Poslušajte agenta'   /* DEMO_AUDIO is set, so the player is live */
 };
 
 const norm = s => (s || '').replace(/ /g, ' ').replace(/\s+/g, ' ').trim();
@@ -377,40 +377,40 @@ ok('nothing says a plan is the most popular before there are customers to make i
 ok('the AI disclosure is stated in the footer', /Agent na po(č|c)etku svakog poziva najavljuje da je ve(š|s)ta(č|c)ka inteligencija\./.test(html));
 ok('talk: the state labels exist only in the script, verbatim', /"Povezujem…"/.test(html) && /"Slušam"/.test(html));
 ok('talk: no SMS anywhere in the file — markup, comments, meta, script', !/sms/i.test(html));
-ok('talk: the start label exists once in the script, verbatim — one constant, two call sites', (html.match(/"Razgovaraj sa agentom"/g) || []).length === 1);
+ok('talk: the start label exists once in the script, verbatim — one constant, two call sites', (html.match(/"Razgovarajte sa agentom"/g) || []).length === 1);
 /* Keep the audited release and SRI requirements aligned with the fixture versions. */
 ok('talk: the widget keeps its public agent and uses the audited release with SRI',
   /<elevenlabs-convai agent-id="agent_5701m14n57q9e25ryes2tg8tdjhd"><\/elevenlabs-convai>/.test(html) &&
   /<script src="https:\/\/unpkg\.com\/@elevenlabs\/convai-widget-embed@0\.19\.0" integrity="sha384-[A-Za-z0-9+/=]+" crossorigin="anonymous" async type="text\/javascript"><\/script>/.test(html));
-ok('talk: the ending, stop and thinking words exist only in the script, verbatim', /"Završavam…"/.test(html) && /"Prekini demo"/.test(html) && /"Razmišljam…"/.test(html));
+ok('talk: the ending, stop and thinking words exist only in the script, verbatim', /"Završavam…"/.test(html) && /"Prekinite demo"/.test(html) && /"Razmišljam…"/.test(html));
 ok('the AI disclosure is the first line of the transcript', /Ja sam ve(š|s)ta(č|c)ka inteligencija, poziv se snima/.test(html));
 ok('a human is always reachable — stated in copy', /Dovoljno je re(ć|c)i „operater” i poziv ide na va(š|s) broj\./.test(html));
 
 /* aria-label / title / alt must not contain generated Serbian beyond the declared set */
 const ARIA = await page.evaluate(`Array.from(document.querySelectorAll('[aria-label],[title],[alt]')).map(e => e.getAttribute('aria-label') || e.getAttribute('title') || e.getAttribute('alt'))`);
-/* the names present on the idle page; the demo's runtime names („Slušam — Prekini demo”, „Razmišljam… — Prekini demo”) are asserted in audit.js's live rounds, which this scan cannot reach */
-const ALLOWED_ARIA = new Set(['GLAS AI', 'Meni', 'Prekini demo', 'Slušam — Prekini demo', 'Razmišljam… — Prekini demo', 'Uslovi korišćenja']);
+/* the names present on the idle page; the demo's runtime names („Slušam — Prekinite demo”, „Razmišljam… — Prekinite demo”) are asserted in audit.js's live rounds, which this scan cannot reach */
+const ALLOWED_ARIA = new Set(['GLAS AI', 'Meni', 'Prekinite demo', 'Slušam — Prekinite demo', 'Razmišljam… — Prekinite demo', 'Uslovi korišćenja']);
 const strayAria = ARIA.filter(a => a && !ALLOWED_ARIA.has(a.trim()));
 ok('no generated Serbian in aria-label / title / alt', strayAria.length === 0, JSON.stringify(strayAria));
 
 /* every string that is NOT in §8 must be one of the declared exceptions */
-const DECLARED_EXTRA = ['Preskoči na sadržaj', 'Meni', 'Snimak uskoro', 'Zaustavi', '21.40', '+381 6• ••• ••••', '00:20', '00:40', 'Agent', 'Pozivalac',
+const DECLARED_EXTRA = ['Preskoči na sadržaj', 'Meni', 'Snimak uskoro', 'Zaustavite', '21.40', '+381 6• ••• ••••', '00:20', '00:40', 'Agent', 'Pozivalac',
   /* the note for the wait, and what the microphone is for — under the demo control */
   'Veza se uspostavlja — obično traje nekoliko sekundi. Ako pregledač zatraži pristup mikrofonu, dozvolite ga.', 'Mikrofon se koristi samo tokom demo razgovora, koji obrađuje servis ElevenLabs.',
   /* the live demo's own words, written once its copy was delegated: a stop name, an ending, a clock label, a failed attempt, a new-window hint */
-  'Prekini demo', 'Razmišljam…', 'Završavam…', 'Preostalo', 'Povezivanje nije uspelo — pokušajte ponovo.', '(otvara se u novom prozoru)',
+  'Prekinite demo', 'Razmišljam…', 'Završavam…', 'Preostalo', 'Povezivanje nije uspelo — pokušajte ponovo.', '(otvara se u novom prozoru)',
   /* the microphone's three notices — the one place a visitor can act on a failed attempt */
   'Mikrofon je blokiran u pregledaču — dozvolite ga za ovu stranicu i pokušajte ponovo.', 'Nije pronađen mikrofon.', 'Mikrofon je zauzet ili nedostupan — pokušajte ponovo.',
   /* the terms panel's two answers, handed back to the widget's own sheet; the panel's name and what the live region says when it opens */
   'Prihvatam', 'Odustani', 'Uslovi korišćenja', 'Uslovi korišćenja: pročitajte ih i pritisnite „Prihvatam”.',
   /* the notice for a failure only the owner can mend: no retry, the address instead */
   'Demo trenutno nije dostupan — zakažite razgovor.',
-  /* the player's own name, once a recording exists: it plays the agent — „Poslušaj demo” is the hero link that scrolls here */
-  'Poslušaj agenta',
+  /* the player's own name, once a recording exists: it plays the agent — „Poslušajte demo” is the hero link that scrolls here */
+  'Poslušajte agenta',
   /* the contact section, written for the client's address: an eyebrow, a heading, the address, a button and what it says once pressed */
-  'KONTAKT', 'Pišite nam.', 'support@glasai.online', 'Kopiraj adresu', 'Kopirano', 'Adresa je kopirana.',
+  'KONTAKT', 'Pišite nam.', 'support@glasai.online', 'Kopirajte adresu', 'Kopirano', 'Adresa je kopirana.',
   /* the form beside it: its labels, its button, where what is typed goes, and what it says while sending, once sent, and when it could not send */
-  'Firma ili ordinacija', 'Mejl adresa', 'Telefon (nije obavezno)', 'Zatraži probu',
+  'Firma ili ordinacija', 'Mejl adresa', 'Telefon (nije obavezno)', 'Zatražite probu',
   'Odgovaramo u roku od jednog radnog dana. Podatke koristimo samo da vam odgovorimo na ovaj upit, a do nas ih prenosi servis Web3Forms.',
   'Šaljemo…', 'Hvala, upit je stigao. Javljamo se u roku od jednog radnog dana.', 'Slanje nije uspelo. Pišite nam na support@glasai.online.'];
 ok('every declared extra still exists in the file — the list is a record, not a wish',

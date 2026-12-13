@@ -454,7 +454,7 @@ const LAPTOP_ST = `(() => {
     })()`);
     rec(5, 'at rest the meter is still: two captures 0.7 s apart are identical', meter.restDrift.n === 0, JSON.stringify(meter.restDrift));
     rec(5, 'while the recording plays only the playhead moves: 1.6 s apart, every changed column lies inside the passband to the right of where the playhead was, and every bar to its left is untouched', meter.playing && meter.aVsB.n > 100 && meter.aVsB.from >= meter.restVsA.from && meter.aVsB.to <= meter.restVsA.to, JSON.stringify({ restVsA: meter.restVsA, aVsB: meter.aVsB }));
-    rec(5, 'stopping the recording restores the resting meter exactly, without a scroll', meter.afterVsRest.n === 0 && meter.label === 'Poslušaj agenta', JSON.stringify({ afterVsRest: meter.afterVsRest, label: meter.label }));
+    rec(5, 'stopping the recording restores the resting meter exactly, without a scroll', meter.afterVsRest.n === 0 && meter.label === 'Poslušajte agenta', JSON.stringify({ afterVsRest: meter.afterVsRest, label: meter.label }));
     rec(5, 'zero console errors', bag.length === 0, bag.slice(0, 3).join(' | '));
     await page.screenshot({ path: path.join(SHOTS, 'reduced-motion.png'), fullPage: true });
     await ctx.close();
@@ -616,7 +616,7 @@ const LAPTOP_ST = `(() => {
           s.tels.length === 4 && s.tels.every(t => t.href === 'tel:+381641234567' && t.text === '+381 64 123 4567') && ['nav', 'menu', 'card', 'kontakt'].every(w => s.tels.some(t => t.where === w)),
           JSON.stringify(s.tels.map(t => t.where)));
       rec(7, 'filled: the number joins the copy button, and no empty slot remains', s.lapRow.length === 2 && s.lapRow[0] === 'BUTTON#lap-copy' && s.lapRow[1] === 'A' && s.slots === 0 && s.chips.length === 0, JSON.stringify(s.lapRow));
-      rec(7, 'filled: real player, enabled, named for what it plays', s.playDisabled === null && s.playBorder === 'solid' && s.playLabel === 'Poslušaj agenta', `${s.playLabel} / ${s.playBorder}`);
+      rec(7, 'filled: real player, enabled, named for what it plays', s.playDisabled === null && s.playBorder === 'solid' && s.playLabel === 'Poslušajte agenta', `${s.playLabel} / ${s.playBorder}`);
       rec(7, 'filled: zero console errors', bag.length === 0, bag.slice(0, 3).join(' | '));
       await page.screenshot({ path: path.join(SHOTS, 'config-filled.png'), fullPage: false });
     }
@@ -640,7 +640,7 @@ const LAPTOP_ST = `(() => {
     await page.evaluate(`document.querySelector('#play').click()`);
     let after = null;
     for (let i = 0; i < 40; i++) { await page.waitForTimeout(150); after = await page.evaluate(`({ label: document.querySelector('#play-label').textContent.trim(), empty: document.querySelector('#play').classList.contains('is-empty') })`); if (after.empty) break; }
-    rec(7, 'a missing recording is named for the owner in the console and the control says „Snimak uskoro” from then on — it was „Poslušaj agenta” until someone reached for it', lines.some(l => /the recording „nema\.mp3” will not play/.test(l)) && after.empty && after.label === 'Snimak uskoro' && before.label === 'Poslušaj agenta' && !before.empty, JSON.stringify({ before, after, lines }));
+    rec(7, 'a missing recording is named for the owner in the console and the control says „Snimak uskoro” from then on — it was „Poslušajte agenta” until someone reached for it', lines.some(l => /the recording „nema\.mp3” will not play/.test(l)) && after.empty && after.label === 'Snimak uskoro' && before.label === 'Poslušajte agenta' && !before.empty, JSON.stringify({ before, after, lines }));
     rec(7, 'no console error escapes — the media error is caught and explained', bag.filter(b => !/nema\.mp3/.test(b)).length === 0, bag.slice(0, 3).join(' | '));
     await ctx.close();
   }
@@ -901,12 +901,12 @@ const LAPTOP_ST = `(() => {
     await page.keyboard.press('Tab'); const t1 = await page.evaluate(`document.activeElement.id`);
     await page.keyboard.press('Shift+Tab'); const t2 = await page.evaluate(`document.activeElement.textContent.trim()`);
     const cycle = []; for (let i = 0; i < 7; i++) { await page.keyboard.press('Tab'); cycle.push(await page.evaluate(`document.activeElement === document.body ? 'BODY' : (document.activeElement.id || document.activeElement.className.split(' ')[0])`)); }
-    rec(10, 'Tab from „Zakaži demo” lands on the burger, Shift+Tab from the burger returns to it, and seven Tabs never leave the overlay for the skip link, the wordmark or the body', t1 === 'burger' && t2 === 'Zakaži demo' && cycle.every(c => c === 'burger' || c === 'menu-link' || c === 'btn') && cycle.includes('burger'), JSON.stringify({ t1, t2, cycle }));
+    rec(10, 'Tab from „Zatražite probu” lands on the burger, Shift+Tab from the burger returns to it, and seven Tabs never leave the overlay for the skip link, the wordmark or the body', t1 === 'burger' && t2 === 'Zatražite probu' && cycle.every(c => c === 'burger' || c === 'menu-link' || c === 'btn') && cycle.includes('burger'), JSON.stringify({ t1, t2, cycle }));
     /* a short viewport: the menu scrolls, and every item can be reached */
     const reach = async (w, h) => { await page.setViewportSize({ width: w, height: h }); await page.waitForTimeout(500); return page.evaluate(`(() => { const m = document.getElementById('menu'); const cs = getComputedStyle(m); const first = m.querySelector('.menu-link').getBoundingClientRect().top; m.scrollTop = 9999; const last = Array.from(m.querySelectorAll('.btn')).pop().getBoundingClientRect().bottom; m.scrollTop = 0; return { open: m.classList.contains('is-open'), overflowY: cs.overflowY, scrolls: m.scrollHeight > m.clientHeight, firstTop: Math.round(first), lastBottom: Math.round(last), nav: Math.round(document.getElementById('nav').getBoundingClientRect().height), vh: innerHeight }; })()`); };
     const r1 = await reach(812, 375), r2 = await reach(900, 500);
     const reachOk = r => r.open && r.overflowY === 'auto' && r.scrolls && r.firstTop >= r.nav && r.lastBottom <= r.vh;
-    rec(10, 'in a short landscape viewport (812×375, 900×500) the open menu scrolls: the first link starts below the nav and „Zakaži demo” can be scrolled onto the screen', reachOk(r1) && reachOk(r2), JSON.stringify({ r1, r2 }));
+    rec(10, 'in a short landscape viewport (812×375, 900×500) the open menu scrolls: the first link starts below the nav and „Zatražite probu” can be scrolled onto the screen', reachOk(r1) && reachOk(r2), JSON.stringify({ r1, r2 }));
     await page.setViewportSize({ width: 390, height: 844 }); await page.waitForTimeout(500);
     /* Escape: the closing menu leaves the tab order at once, not when its fade ends */
     await page.keyboard.press('Escape'); await page.waitForTimeout(40); await page.keyboard.press('Tab');
@@ -1166,7 +1166,7 @@ const LAPTOP_ST = `(() => {
                monotonic: marks.every((v, i) => i === 0 || v >= marks[i - 1] - 0.05),
                swing: +(Math.max(...amps) / Math.min(...amps)).toFixed(3) };
     })()`);
-    rec(12, 'the recording plays, and the meter answers it', play.playing === true && play.label === 'Zaustavi' && play.swing > 1.05, JSON.stringify(play));
+    rec(12, 'the recording plays, and the meter answers it', play.playing === true && play.label === 'Zaustavite' && play.swing > 1.05, JSON.stringify(play));
     rec(12, 'the playhead walks the passband as it plays — never blank while a voice is speaking',
         play.first >= 0.30 && play.last > play.first + 0.15 && play.monotonic, JSON.stringify({ first: play.first, last: play.last, monotonic: play.monotonic }));
     /* the control is play-from-the-start and stop, never pause-and-resume:
@@ -1189,8 +1189,8 @@ const LAPTOP_ST = `(() => {
       a.pause();
       return { playing, stopped, restarted, ended, third };
     })()`);
-    rec(12, 'pressed while playing, the control stops and rewinds — no resume from mid-sentence', !again.playing.paused && again.playing.t > 0.5 && again.playing.label === 'Zaustavi' && again.stopped.paused && again.stopped.t === 0 && again.stopped.label === 'Poslušaj agenta', JSON.stringify({ playing: again.playing, stopped: again.stopped }));
-    rec(12, 'every play starts at the first word — after a stop, and after the end', !again.restarted.paused && again.restarted.t < 0.8 && again.ended.ended && again.ended.label === 'Poslušaj agenta' && !again.third.paused && again.third.t < 0.8, JSON.stringify({ restarted: again.restarted, ended: again.ended, third: again.third }));
+    rec(12, 'pressed while playing, the control stops and rewinds — no resume from mid-sentence', !again.playing.paused && again.playing.t > 0.5 && again.playing.label === 'Zaustavite' && again.stopped.paused && again.stopped.t === 0 && again.stopped.label === 'Poslušajte agenta', JSON.stringify({ playing: again.playing, stopped: again.stopped }));
+    rec(12, 'every play starts at the first word — after a stop, and after the end', !again.restarted.paused && again.restarted.t < 0.8 && again.ended.ended && again.ended.label === 'Poslušajte agenta' && !again.third.paused && again.third.t < 0.8, JSON.stringify({ restarted: again.restarted, ended: again.ended, third: again.third }));
     rec(12, 'zero console errors across the motion system', bag.length === 0, bag.slice(0, 3).join(' | '));
     await ctx.close();
   }
@@ -1236,8 +1236,8 @@ const LAPTOP_ST = `(() => {
     const later = await page.evaluate(`({ done: document.querySelector('#lap-copy').classList.contains('is-done'), idle: getComputedStyle(document.querySelector('#lap-copy-idle')).visibility, status: document.querySelector('#lap-status').textContent })`);
     rec(15, 'the button copies the address to the clipboard', after.clip === 'support@glasai.online', JSON.stringify(after.clip));
     rec(15, 'it says „Kopirano” and announces it once, at the same width', after.done && after.label === 'visible/hidden' && after.status === 'Adresa je kopirana.' && before.name === 'hidden' && Math.abs(after.w - before.w) < 0.5, JSON.stringify(after));
-    rec(15, 'and is back to „Kopiraj adresu” two seconds later, the announcement cleared', !later.done && later.idle === 'visible' && later.status === '', JSON.stringify(later));
-    rec(15, 'the address itself is a mailto link', open.mail.startsWith('mailto:support@glasai.online?subject=') && open.copy === 'Kopiraj adresu');
+    rec(15, 'and is back to „Kopirajte adresu” two seconds later, the announcement cleared', !later.done && later.idle === 'visible' && later.status === '', JSON.stringify(later));
+    rec(15, 'the address itself is a mailto link', open.mail.startsWith('mailto:support@glasai.online?subject=') && open.copy === 'Kopirajte adresu');
     /* an instant jump to the bottom — a hash link, a dragged scrollbar —
        leaves the laptop open, not caught mid-hinge */
     await page.evaluate(SCROLL_TO + `(0)`); await page.waitForTimeout(600);
@@ -1302,14 +1302,14 @@ const LAPTOP_ST = `(() => {
       rec(14, 'pressing the page\'s button presses the real engine\'s: one elevenlabs-convai:call, carrying the page\'s four hooks', real.calls === 1 && real.hooks === true && st.label === 'Povezujem…' && st.busy === 'true', JSON.stringify({ real, label: st.label }));
       await page.click('#talk-btn'); await page.waitForTimeout(400);
       st = await page.evaluate(TALK_ST);
-      rec(14, 'a change of mind while connecting returns to the start, with no timer left', st.label === 'Razgovaraj sa agentom' && st.busy === null && st.timers === 0 && st.ctl, JSON.stringify(st));
+      rec(14, 'a change of mind while connecting returns to the start, with no timer left', st.label === 'Razgovarajte sa agentom' && st.busy === null && st.timers === 0 && st.ctl, JSON.stringify(st));
 
       await page.clock.install();
       await page.click('#talk-btn'); await page.clock.runFor(300);
       const hooks = await page.evaluate(FAKE); await page.clock.runFor(100);
       st = await page.evaluate(TALK_ST);
       rec(14, 'a connected session goes live: „Slušam”, the clock at 00:40, the rule full', hooks && st.live && st.label === 'Slušam' && st.clock === '00:40' && st.rule === 'scaleX(1)' && st.liveOn && !st.noteOn, JSON.stringify(st));
-      rec(14, 'while live the control\'s name leads with the word it shows, then says what pressing it does (2.5.3 Label in Name)', (await page.getAttribute('#talk-btn', 'aria-label')) === 'Slušam — Prekini demo', await page.getAttribute('#talk-btn', 'aria-label'));
+      rec(14, 'while live the control\'s name leads with the word it shows, then says what pressing it does (2.5.3 Label in Name)', (await page.getAttribute('#talk-btn', 'aria-label')) === 'Slušam — Prekinite demo', await page.getAttribute('#talk-btn', 'aria-label'));
       await page.clock.runFor(10000); st = await page.evaluate(TALK_ST);
       rec(14, 'ten seconds in: 00:30, the rule three-quarters', st.clock === '00:30' && /scaleX\(0\.7[45]/.test(st.rule), JSON.stringify({ clock: st.clock, rule: st.rule }));
       await page.clock.runFor(21500);
@@ -1331,7 +1331,7 @@ const LAPTOP_ST = `(() => {
       const replaced = await page.evaluate(`document.querySelector('elevenlabs-convai') !== null && document.querySelectorAll('elevenlabs-convai').length === 1`);
       rec(14, 'a fresh engine is in place for the next run, and only one', replaced === true);
       await page.click('#talk-again'); await page.clock.runFor(300); st = await page.evaluate(TALK_ST);
-      rec(14, 'the demo can be started again', st.ctl && !st.card && st.label === 'Razgovaraj sa agentom', JSON.stringify(st));
+      rec(14, 'the demo can be started again', st.ctl && !st.card && st.label === 'Razgovarajte sa agentom', JSON.stringify(st));
 
       /* an attempt that goes nowhere: twelve seconds after the microphone is
          known, the control comes back with a notice that steps aside itself.
@@ -1347,7 +1347,7 @@ const LAPTOP_ST = `(() => {
       await page.clock.runFor(4200);
       const failStays = await page.evaluate(`document.querySelector('#talk-fail').classList.contains('is-on') && !document.querySelector('#talk-note').classList.contains('is-on')`);
       rec(14, 'an attempt the service accepts and never answers comes back after 12 s with the owner\'s notice — the address linked — and that notice stays past the four seconds the generic one gets, since a retry cannot mend it',
-          midWait.label === 'Povezujem…' && st.label === 'Razgovaraj sa agentom' && failShown && failText === 'Demo trenutno nije dostupan — zakažite razgovor.' && failLink && failStays, JSON.stringify({ mid: midWait.label, after: st.label, failShown, failText, failLink, failStays }));
+          midWait.label === 'Povezujem…' && st.label === 'Razgovarajte sa agentom' && failShown && failText === 'Demo trenutno nije dostupan — zakažite razgovor.' && failLink && failStays, JSON.stringify({ mid: midWait.label, after: st.label, failShown, failText, failLink, failStays }));
 
       /* the agent hangs up early — the widget keeps onDisconnect for itself,
          so the page has to notice on its own */
@@ -1494,9 +1494,9 @@ const LAPTOP_ST = `(() => {
         const after = await page.evaluate(TALK_ST2);
         rec(14, 'stopped by the visitor: the end card, no timers, one fresh engine, the native WebSocket back in place', after.card && !after.ctl && !after.live && after.timers === 0 && after.engines === 1 && after.ws === 'WebSocket' && said(/session ended/), JSON.stringify(after));
       } else if (mode === 'refused') {
-        rec(14, 'a refused handshake: the owner\'s notice within two seconds — no „try again”, a link to the address — and the owner\'s console names the close code and reason', st.failOn && st.failText === 'Demo trenutno nije dostupan — zakažite razgovor.' && st.failLink && !st.live && st.label === 'Razgovaraj sa agentom' && said(/socket closed, code 1008 — Origin not allowed/) && said(/failed — the service closed the socket before a session began/), JSON.stringify({ st, lines }));
+        rec(14, 'a refused handshake: the owner\'s notice within two seconds — no „try again”, a link to the address — and the owner\'s console names the close code and reason', st.failOn && st.failText === 'Demo trenutno nije dostupan — zakažite razgovor.' && st.failLink && !st.live && st.label === 'Razgovarajte sa agentom' && said(/socket closed, code 1008 — Origin not allowed/) && said(/failed — the service closed the socket before a session began/), JSON.stringify({ st, lines }));
       } else if (mode === 'quota') {
-        rec(14, 'a session the service closes for the quota half a second in: named for the owner, and the visitor sees the owner\'s notice with the address, not a finished demo', st.failOn && st.failText === 'Demo trenutno nije dostupan — zakažite razgovor.' && st.failLink && !st.card && !st.live && st.label === 'Razgovaraj sa agentom' && said(/session live/) && said(/socket closed, code 1008 — This request exceeds your quota/) && said(/failed — the session ended \d+ ms after it began/), JSON.stringify({ st, lines }));
+        rec(14, 'a session the service closes for the quota half a second in: named for the owner, and the visitor sees the owner\'s notice with the address, not a finished demo', st.failOn && st.failText === 'Demo trenutno nije dostupan — zakažite razgovor.' && st.failLink && !st.card && !st.live && st.label === 'Razgovarajte sa agentom' && said(/session live/) && said(/socket closed, code 1008 — This request exceeds your quota/) && said(/failed — the session ended \d+ ms after it began/), JSON.stringify({ st, lines }));
       } else if (mode === 'terms' || mode === 'terms-decline') {
         rec(14, `${mode}: the widget's terms sheet is met with the page's own panel within two seconds — the owner's words in it, focus on them, no socket opened yet`,
             st.terms && !st.ctl && !st.live && st.termsText.startsWith('Uslovi korišćenja demoa.') && st.focus === 'talk-terms-body' && sock.url === null && said(/asking the visitor to accept terms/), JSON.stringify({ st, sock }));
@@ -1514,7 +1514,7 @@ const LAPTOP_ST = `(() => {
           await page.click('#talk-decline');
           await page.waitForTimeout(900);
           const st2 = await page.evaluate(TALK_ST2);
-          rec(14, '„Odustani” returns to the start: no socket, no timer, one fresh engine, and the widget\'s waiting promise goes with the old one — no error', st2.ctl && !st2.terms && !st2.live && st2.label === 'Razgovaraj sa agentom' && sock.url === null && st2.timers === 0 && st2.engines === 1 && said(/terms declined by the visitor/), JSON.stringify({ st2, sock }));
+          rec(14, '„Odustani” returns to the start: no socket, no timer, one fresh engine, and the widget\'s waiting promise goes with the old one — no error', st2.ctl && !st2.terms && !st2.live && st2.label === 'Razgovarajte sa agentom' && sock.url === null && st2.timers === 0 && st2.engines === 1 && said(/terms declined by the visitor/), JSON.stringify({ st2, sock }));
         }
       } else if (mode === 'errorfirst') {
         rec(14, 'a first frame that is not the initiation metadata: named for the owner the moment it arrives, and the 12 s verdict says the service accepted the socket but never answered — the owner\'s notice, not „try again”',
@@ -1527,11 +1527,11 @@ const LAPTOP_ST = `(() => {
             st.failOn && st.failText === 'Povezivanje nije uspelo — pokušajte ponovo.' && sock.url === null && bag.some(b => /Access is denied for this document/.test(b)) && said(/failed — no socket was opened within 12 s of pressing the widget — something inside the widget stopped it before it reached the network; the browser's own line above/), JSON.stringify({ st, lines, sock, bag }));
         await page.waitForTimeout(4300);
         const stGone = await page.evaluate(TALK_ST2);
-        rec(14, 'and the generic notice — a retry might mend this one — steps aside after four seconds, the note back in its place', !stGone.failOn && stGone.ctl && stGone.label === 'Razgovaraj sa agentom', JSON.stringify(stGone));
+        rec(14, 'and the generic notice — a retry might mend this one — steps aside after four seconds, the note back in its place', !stGone.failOn && stGone.ctl && stGone.label === 'Razgovarajte sa agentom', JSON.stringify(stGone));
       } else if (mode === 'micdenied') {
         await page.waitForTimeout(4600);
         const stHold = await page.evaluate(TALK_ST2);
-        rec(14, 'a microphone notice the visitor can act on stays until the next attempt — it does not step aside after four seconds like the generic one', stHold.failOn && stHold.failText === 'Mikrofon je blokiran u pregledaču — dozvolite ga za ovu stranicu i pokušajte ponovo.' && stHold.ctl && stHold.label === 'Razgovaraj sa agentom', JSON.stringify(stHold));
+        rec(14, 'a microphone notice the visitor can act on stays until the next attempt — it does not step aside after four seconds like the generic one', stHold.failOn && stHold.failText === 'Mikrofon je blokiran u pregledaču — dozvolite ga za ovu stranicu i pokušajte ponovo.' && stHold.ctl && stHold.label === 'Razgovarajte sa agentom', JSON.stringify(stHold));
         rec(14, 'a blocked microphone: the visitor is told to allow it, the owner\'s console names the error, and no socket is opened', st.failOn && st.failText === 'Mikrofon je blokiran u pregledaču — dozvolite ga za ovu stranicu i pokušajte ponovo.' && sock.url === null && said(/microphone refused for this page: NotAllowedError/), JSON.stringify({ st, lines }));
       }
       const stEnd = await page.evaluate(TALK_ST2);
@@ -1677,7 +1677,7 @@ const LAPTOP_ST = `(() => {
         rec(14, 'the service\'s own gap is printed per turn: from the caller\'s transcript to the agent\'s reply, in milliseconds', said(/turn 1: the service had your words → the agent's reply was ready [5-9]\d\d ms later/), JSON.stringify(lines));
         rec(14, 'the tool the agent calls is named, and its answer timed', said(/turn 1: the agent is calling google_calendar_check_availability/) && said(/turn 1: google_calendar_check_availability answered [2-7]\d\d ms later/), JSON.stringify(lines));
         rec(14, 'the control reads „Slušam” before the turn, „Razmišljam…” once the service has the words, and „Slušam” again when the reply is ready — with the thinking class gone', labels && labels.l0 === 'Slušam' && labels.l1 === 'Razmišljam…' && labels.l2 === 'Slušam' && labels.thinkingClassNow === false && st.label === 'Slušam', JSON.stringify(labels));
-        rec(14, 'the live control names itself with the word it shows (2.5.3), listening and thinking alike, then says what pressing it does — and is described by the clock, not the idle note', labels && labels.n0 === 'Slušam — Prekini demo' && labels.n1 === 'Razmišljam… — Prekini demo' && labels.d0 === 'talk-live', JSON.stringify({ n0: labels && labels.n0, n1: labels && labels.n1, d0: labels && labels.d0 }));
+        rec(14, 'the live control names itself with the word it shows (2.5.3), listening and thinking alike, then says what pressing it does — and is described by the clock, not the idle note', labels && labels.n0 === 'Slušam — Prekinite demo' && labels.n1 === 'Razmišljam… — Prekinite demo' && labels.d0 === 'talk-live', JSON.stringify({ n0: labels && labels.n0, n1: labels && labels.n1, d0: labels && labels.d0 }));
       } else if (mode === 'rtc-token-hang') {
         rec(14, 'a token request the service never answers: the page\'s own eight-second clock names it and the same attempt goes on over the plain socket — live', st.live && reqs.token === 1 && said(/the token was requested but no signalling socket was opened within 8 s/) && said(/the same attempt goes on over a plain WebSocket, once/) && said(/session live over a plain WebSocket/) && !said(/failed —/), JSON.stringify({ st, reqs, lines }));
       } else if (mode === 'rtc-token-slow') {

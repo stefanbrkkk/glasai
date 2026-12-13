@@ -54,18 +54,14 @@
     </div>
     <aside class="demo" aria-labelledby="demo-h" data-rv="3">
       <div class="orb" aria-hidden="true"><canvas></canvas></div>
-      <p class="eyebrow">Demo</p>
+      <p class="eyebrow">Demo uživo</p>
       <h2 id="demo-h">Čujte je za 30 sekundi</h2>
-      <p>Demo je izmišljena Ordinacija Novak. Na početku izaberite „ordinacija”, pa probajte:</p>
-      <ol class="demo-steps">
-        <li>„Koliko košta uklanjanje kamenca?”</li>
-        <li>„Imate li slobodan termin sutra posle podne?”</li>
-        <li>„Da li radite subotom?”</li>
-      </ol>
-      <button class="btn btn--primary" type="button" data-demo><svg class="ring-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 4.5h2.6l1.4 3.8-1.9 1.3a10 10 0 0 0 5.7 5.7l1.3-1.9 3.8 1.4v2.6a1.6 1.6 0 0 1-1.7 1.6A15 15 0 0 1 5 6.2a1.6 1.6 0 0 1 1.6-1.7z"/></svg>Pozovi demo</button>
-      <small data-demo-hint>Besplatno, u pregledaču. Treba vam mikrofon. Dugme za poziv je i dole desno.</small>
-      <form class="mine" id="mine" data-delatnost="ordinacija" action="https://api.web3forms.com/submit" method="POST" aria-labelledby="mine-h">
-        <h3 id="mine-h">Ili je čujte sa imenom vaše ordinacije</h3>
+      <div class="demo-tabs" role="tablist" aria-label="Izaberite demo" hidden>
+        <button class="demo-tab" type="button" role="tab" id="tab-mine" aria-controls="pane-mine" aria-selected="true">Sa vašim imenom</button>
+        <button class="demo-tab" type="button" role="tab" id="tab-open" aria-controls="pane-open" aria-selected="false" tabindex="-1">Opšti demo</button>
+      </div>
+      <div class="demo-pane" id="pane-mine" role="tabpanel" aria-labelledby="tab-mine">
+      <form class="mine" id="mine" data-delatnost="ordinacija" action="https://api.web3forms.com/submit" method="POST" aria-label="Demo sa imenom vaše ordinacije">
         <p class="mine-lede">Upišite naziv i asistentkinja se odmah javlja u ime vaše ordinacije. Podaci u razgovoru su primer.</p>
         <input type="hidden" name="access_key" value="f27b49de-850e-4852-b80b-fb9569b389af">
         <input type="hidden" name="subject" value="Lični demo sa sajta glasai.online (ordinacije)">
@@ -74,10 +70,27 @@
         <input type="checkbox" name="botcheck" tabindex="-1" hidden>
         <div class="field"><label for="m-firma">Naziv ordinacije</label><input id="m-firma" name="firma" type="text" autocomplete="organization" maxlength="60" required></div>
         <div class="field"><label for="m-mejl">Vaš mejl</label><input id="m-mejl" name="email" type="email" autocomplete="email" inputmode="email" maxlength="160" required></div>
-        <button class="btn btn--ghost" type="submit"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Pozovi sa našim imenom</button>
-        <p class="mine-note">Naziv i mejl stižu nama preko servisa Web3Forms. Javljamo se jednim mejlom u roku od jednog radnog dana.</p>
+        <button class="btn btn--primary" type="submit"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Pozovi sa našim imenom</button>
+        <p class="mine-note">Besplatno, u pregledaču, treba vam mikrofon. Naziv i mejl stižu nama preko servisa Web3Forms.</p>
         <p class="mine-status" id="mine-status" aria-live="polite"></p>
+        <div class="next" id="mine-next" hidden>
+          <p class="next-h">Sledeći korak: proba na vašem broju</p>
+          <p class="next-p">14 dana, do 100 minuta, 20&nbsp;€. Predračun šaljemo na <b id="mine-mail"></b>, bez poziva i sastanka.</p>
+          <button class="btn btn--primary" type="button" id="mine-trial">Pošaljite mi predračun za probu<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
+          <p class="next-status" id="mine-trial-status" aria-live="polite"></p>
+        </div>
       </form>
+      </div>
+      <div class="demo-pane" id="pane-open" role="tabpanel" aria-labelledby="tab-open">
+        <p>Demo je izmišljena Ordinacija Novak. Na početku izaberite „ordinacija”, pa probajte:</p>
+        <ol class="demo-steps">
+          <li>„Koliko košta uklanjanje kamenca?”</li>
+          <li>„Imate li slobodan termin sutra posle podne?”</li>
+          <li>„Da li radite subotom?”</li>
+        </ol>
+        <button class="btn btn--primary" type="button" data-demo><svg class="ring-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 4.5h2.6l1.4 3.8-1.9 1.3a10 10 0 0 0 5.7 5.7l1.3-1.9 3.8 1.4v2.6a1.6 1.6 0 0 1-1.7 1.6A15 15 0 0 1 5 6.2a1.6 1.6 0 0 1 1.6-1.7z"/></svg>Pozovi demo</button>
+        <small data-demo-hint>Besplatno, u pregledaču. Treba vam mikrofon. Dugme za poziv je i dole desno.</small>
+      </div>
     </aside>
   </div>
 </section>
@@ -91,6 +104,28 @@
       <li class="card" data-rv data-tilt><div class="card-top"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M6.6 4.5h2.6l1.4 3.8-1.9 1.3a10 10 0 0 0 5.7 5.7l1.3-1.9 3.8 1.4v2.6a1.6 1.6 0 0 1-1.7 1.6A15 15 0 0 1 5 6.2a1.6 1.6 0 0 1 1.6-1.7z"/><path pathLength="1" d="M15 3.6a5.6 5.6 0 0 1 5.4 5.4M15 6.9a2.4 2.4 0 0 1 2.1 2.1"/></svg></span><p class="num">02</p></div><h3>Bez stalne recepcije</h3><p>Sestra asistira, a niko ne stiže do telefona. Asistentkinja zna cene i radno vreme i javlja se odmah.</p></li>
       <li class="card" data-rv data-tilt><div class="card-top"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M19.5 14.2A7.5 7.5 0 1 1 9.8 4.5a6 6 0 0 0 9.7 9.7z"/><path pathLength="1" d="M17 3v3.4M15.3 4.7h3.4"/></svg></span><p class="num">03</p></div><h3>Posle radnog vremena</h3><p>Pacijent zove uveče ili vikendom. Umesto „pozovite sutra”, dobije odgovor i termin.</p></li>
     </ul>
+  </div>
+</section>
+
+<section class="sec" id="racunica">
+  <div class="wrap">
+    <p class="eyebrow" data-rv>Računica</p>
+    <h2 data-rv>Koliko vas košta poziv na koji se niko ne javi?</h2>
+    <div class="calc" data-of="10">
+      <div class="calc-in" data-rv>
+        <div class="range"><label for="c-calls">Propuštenih poziva nedeljno</label><output id="c-calls-o" for="c-calls">8</output><input id="c-calls" type="range" min="1" max="60" step="1" value="8"></div>
+        <div class="range"><label for="c-rate">Koliko od 10 takvih pacijenata bi zakazalo</label><output id="c-rate-o" for="c-rate">3</output><input id="c-rate" type="range" min="1" max="10" step="1" value="3"></div>
+        <div class="range"><label for="c-value">Prosečna vrednost novog pacijenta</label><output id="c-value-o" for="c-value">80&nbsp;€</output><input id="c-value" type="range" min="20" max="1000" step="10" value="80"></div>
+      </div>
+      <div class="calc-out" data-rv>
+        <p class="calc-k">Procena: mesečno vam izmakne oko</p>
+        <p class="calc-fig"><span id="c-sum">830</span>&nbsp;€</p>
+        <p class="calc-vs" id="c-vs"></p>
+        <p class="vh" id="c-live" aria-live="polite"></p>
+        <a class="btn btn--primary" href="#proba">Zatražite probu<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+        <p class="calc-note">Procena iz vaših brojki: pozivi nedeljno × 4,3 nedelje × udeo koji zakaže × vrednost pacijenta. Nije obećanje rezultata.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -116,6 +151,12 @@
       <li class="price" data-rv data-tilt><h3>Professional</h3><p class="fig">199&nbsp;€ <small>/ mesečno</small></p><p>700 minuta razgovora mesečno.</p></li>
     </ul>
     <p class="note" data-rv>Plaćanje predračunom firme Studio Planeta, sa računa vaše firme ili skeniranjem IPS QR koda. Dodatni minut 0,35&nbsp;€. Bez ugovorne obaveze, otkažite bilo kad. Demo razgovor je besplatan.</p>
+    <ul class="trust">
+      <li data-rv><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M4 20.5h16M5.5 20.5V8.2L12 4l6.5 4.2v12.3"/><path pathLength="1" d="M9.5 20.5v-5h5v5M9 10.5h1.5M13.5 10.5H15"/></svg></span><h3>Srpska firma</h3><p>Studio Planeta, Novi Beograd. PIB i matični broj su u dnu strane.</p></li>
+      <li data-rv><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path pathLength="1" d="M14 14h2.5v2.5H14zM17.5 17.5H20V20h-2.5zM14 20h1.5M20 14v1.5"/></svg></span><h3>Plaćanje predračunom</h3><p>U dinarima, IPS QR kodom ili nalogom. Bez platne kartice.</p></li>
+      <li data-rv><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg></span><h3>Bez automatske naplate</h3><p>Posle probe sami odlučujete. Ako ne nastavite, pozive vraćate jednim kodom.</p></li>
+      <li data-rv><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M12 3.5a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0v-5a3 3 0 0 1 3-3z"/><path pathLength="1" d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/></svg></span><h3>Pošteno prema pozivaocu</h3><p>Na početku svakog poziva kaže da je AI i da se poziv snima.</p></li>
+    </ul>
   </div>
 </section>
 
@@ -129,6 +170,9 @@
       <details data-rv><summary>Da li pita pacijente za zdravstveno stanje?</summary><p>Ne. Uzima samo ime, broj telefona i vrstu usluge. Ne postavlja dijagnoze i ne daje medicinske savete.</p></details>
       <details data-rv><summary>Šta ako je hitno ili pacijent traži doktora?</summary><p>Kad pacijent kaže da je hitno ili traži doktora, poziv prebacuje na broj koji odredite. Šta je za vas hitno, dogovaramo pri podešavanju.</p></details>
       <details data-rv><summary>Šta ako ne zna odgovor?</summary><p>Ne izmišlja. Kaže da će ordinacija proveriti i zapiše ime i broj za povratni poziv.</p></details>
+      <details data-rv><summary>Kada počinje proba od 14 dana?</summary><p>Od prvog pravog poziva, ne od uplate. Dok podešavamo asistentkinju, dani probe ne teku.</p></details>
+      <details data-rv><summary>Šta se dešava posle 14 dana?</summary><p>Pred kraj probe šaljemo izveštaj o pozivima i predračun za prvi mesec, umanjen za 20&nbsp;€ probe. Ako ne nastavite, ništa ne plaćate i pozive vraćate kodom ##002#.</p></details>
+      <details data-rv><summary>Šta je sa snimcima razgovora?</summary><p>Snimke i transkripte vidite vi i mi, radi podrške. Obrađuje ih servis ElevenLabs, a rok čuvanja dogovaramo sa vama, u skladu sa propisima o zaštiti podataka o ličnosti.</p></details>
       <details data-rv><summary>Postoji li ugovor sa obavezom?</summary><p>Ne. Plaćate mesec po mesec i otkazujete kad želite.</p></details>
     </div>
   </div>
@@ -146,7 +190,8 @@
         <li>Pitanja možete da pošaljete i na <a href="mailto:support@glasai.online">support@glasai.online</a></li>
       </ul>
     </div>
-    <form class="ask" id="ask" data-rv action="https://api.web3forms.com/submit" method="POST">
+    <div class="ask-col" data-rv>
+    <form class="ask" id="ask" action="https://api.web3forms.com/submit" method="POST">
       <input type="hidden" name="access_key" value="f27b49de-850e-4852-b80b-fb9569b389af">
       <input type="hidden" name="subject" value="Upit sa sajta glasai.online (ordinacije)">
       <input type="hidden" name="stranica" value="ordinacije">
@@ -159,7 +204,32 @@
       <button class="btn btn--primary" type="submit">Pošaljite mi predračun za probu<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
       <p class="ask-note">Odgovaramo mejlom u roku od jednog radnog dana. Podatke koristimo samo za odgovor na ovaj upit, a do nas ih prenosi servis Web3Forms.</p>
       <p class="ask-status" id="ask-status" aria-live="polite"></p>
+      <ol class="ask-next">
+        <li><span><b>Predračun stiže mejlom</b>, radnim danima obično istog dana, najkasnije sledećeg.</span></li>
+        <li><span><b>Platite IPS QR kodom</b> u aplikaciji banke ili nalogom sa računa firme.</span></li>
+        <li><span><b>Mi podešavamo asistentkinju</b>, a vi preusmerite pozive jednim kodom.</span></li>
+      </ol>
     </form>
+    <form class="ask setup" id="setup" action="https://api.web3forms.com/submit" method="POST" aria-labelledby="setup-h" hidden>
+      <h3 id="setup-h">Ubrzajte podešavanje</h3>
+      <p class="lede-sm">Radno vreme i cenovnik su ono što asistentkinji treba prvo. Ako ih pošaljete sada, počinjemo odmah po uplati. Nije obavezno, isto pitamo i mejlom.</p>
+      <input type="hidden" name="access_key" value="f27b49de-850e-4852-b80b-fb9569b389af">
+      <input type="hidden" name="subject" value="Upitnik sa sajta glasai.online (ordinacije)">
+      <input type="hidden" name="stranica" value="ordinacije">
+      <input type="hidden" name="firma" value="">
+      <input type="hidden" name="email" value="">
+      <input type="checkbox" name="botcheck" tabindex="-1" hidden>
+      <div class="field"><label for="s-vreme">Radno vreme</label><input id="s-vreme" name="radno_vreme" type="text" maxlength="160" placeholder="npr. pon–pet 9–17, subota 10–14"></div>
+      <div class="field"><label for="s-q2">Usluge i okvirne cene ili link do cenovnika</label><input id="s-q2" name="cene" type="text" maxlength="300"></div>
+      <div class="field"><label for="s-hitno">Broj za hitne pozive i kad traže vas lično</label><input id="s-hitno" name="broj_za_prebacivanje" type="tel" autocomplete="tel" inputmode="tel" maxlength="40"></div>
+      <div class="pair">
+        <div class="field"><label for="s-op">Vaš operater</label><select id="s-op" name="operater"><option value="">Izaberite</option><option>mts</option><option>Yettel</option><option>A1</option><option>Drugi</option></select></div>
+        <div class="field"><label for="s-vrsta">Broj na koji vas zovu je</label><select id="s-vrsta" name="vrsta_broja"><option value="">Izaberite</option><option>Mobilni</option><option>Fiksni</option></select></div>
+      </div>
+      <button class="btn btn--ghost" type="submit">Pošaljite podatke za podešavanje</button>
+      <p class="ask-status" id="setup-status" aria-live="polite"></p>
+    </form>
+    </div>
   </div>
 </section>
 </main>
