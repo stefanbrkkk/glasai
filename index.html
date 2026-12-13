@@ -1360,6 +1360,43 @@ h3 {
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .marquee:hover .marquee-track { animation-play-state: paused; }
 }
+
+/* the trade pages: two links in the hero's eyebrow, and one card each under the strip */
+.eyebrow-link {
+  color: inherit; text-decoration: underline; text-decoration-thickness: 1px;
+  text-decoration-color: rgba(255,180,84,0.5); text-underline-offset: 0.38em;
+  transition: color var(--d-micro) var(--ease), text-decoration-color var(--d-micro) var(--ease);
+}
+@media (hover: hover) and (pointer: fine) { .eyebrow-link:hover { color: var(--signal-hi); text-decoration-color: currentColor; } }
+.ind {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.85rem;
+  margin-top: clamp(1.4rem, 2.8vw, 2rem);
+}
+@media (min-width: 760px) { .ind { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; } }
+.ind-card {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.4rem 1rem;
+  padding: clamp(1rem, 2vw, 1.3rem) clamp(1.1rem, 2.2vw, 1.5rem);
+  border: 1px solid var(--line); border-radius: var(--r-lg);
+  background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.008)), var(--ink-2);
+  color: var(--text); text-decoration: none;
+  transition: border-color var(--d-micro) var(--ease), transform var(--d-mid) var(--ease);
+}
+.ind-eyebrow { grid-column: 1; font-family: var(--f-mono); font-size: var(--t-xs); font-weight: 600; letter-spacing: var(--track-mono); text-transform: uppercase; color: var(--signal); }
+.ind-title { grid-column: 1; font-family: var(--f-display); font-weight: 700; font-size: var(--t-lg); line-height: 1.18; letter-spacing: -0.01em; }
+.ind-go {
+  grid-column: 2; grid-row: 1 / span 2; display: grid; place-items: center;
+  width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-hard); color: var(--signal);
+  transition: transform var(--d-mid) var(--spring), background-color var(--d-micro) var(--ease), border-color var(--d-micro) var(--ease);
+}
+.ind-go svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ind-card:active { transform: scale(0.985); }
+@media (hover: hover) and (pointer: fine) {
+  .ind-card:hover { border-color: var(--line-hard); transform: translateY(-2px); }
+  .ind-card:hover .ind-go { transform: translateX(3px); background-color: var(--signal-dim); border-color: var(--signal); }
+}
+.menu-link--page { font-size: clamp(1.3rem, 6vw, 1.75rem); color: var(--signal); }
+.menu-link:not(.menu-link--page) + .menu-link--page { margin-top: 0.8rem; }
+@media (prefers-reduced-motion: reduce) { .ind-card, .ind-go, .eyebrow-link { transition: none; } .ind-card:active { transform: none; } }
 @keyframes slide { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
 
 /* ─── 16 · PRICING ──────────────────────────────────────────────────────── */
@@ -1953,6 +1990,8 @@ html:not(.js) .faq-panel > div,
     <a class="menu-link" style="--i:2" href="#glas">Glas</a>
     <a class="menu-link" style="--i:3" href="#cene">Cene</a>
     <a class="menu-link" style="--i:4" href="#pitanja">Pitanja</a>
+    <a class="menu-link menu-link--page" style="--i:5" href="/agencije/">Za agencije</a>
+    <a class="menu-link menu-link--page" style="--i:6" href="/ordinacije/">Za ordinacije</a>
   </nav>
   <div class="menu-foot">
     <a class="btn btn--primary" href="#kontakt">Zakaži demo</a>
@@ -1972,7 +2011,7 @@ html:not(.js) .faq-panel > div,
 
   <div class="container hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow" data-hero="1">AI RECEPCIJA ZA AGENCIJE ZA NEKRETNINE I ORDINACIJE</p>
+      <p class="eyebrow" data-hero="1"><span>AI RECEPCIJA ZA <a class="eyebrow-link" href="/agencije/">AGENCIJE ZA NEKRETNINE</a> I <a class="eyebrow-link" href="/ordinacije/">ORDINACIJE</a></span></p>
       <h1 data-hero="2" data-split>Nijedan poziv ne ostaje bez odgovora.</h1>
       <p class="lede" data-hero="3">Kupac zove za oglas dok ste na razgledanju, pacijent zove dok ste kod pacijenta. Agent se javlja na srpskom, odgovara na pitanja i upisuje razgledanje ili termin direktno u vaš kalendar — 24 sata dnevno.</p>
       <div class="hero-cta" data-hero="4">
@@ -2317,6 +2356,11 @@ html:not(.js) .faq-panel > div,
     <p class="marquee-run" aria-hidden="true">Agencije za nekretnine <b>·</b> Stomatološke ordinacije <b>·</b> Privatne klinike <b>·</b> Frizerski i kozmetički saloni <b>·</b> Auto servisi <b>·</b> Fizioterapeuti <b>·</b> Restorani <b>·</b> Advokatske kancelarije <b>·</b></p>
   </div>
   </div>
+  <!-- the two trades with a page of their own: each card opens it -->
+  <div class="container ind">
+    <a class="ind-card" href="/agencije/"><span class="ind-eyebrow">Za agencije za nekretnine</span><span class="ind-title">Dok ste na razgledanju, kupac dobija odgovor.</span><span class="ind-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
+    <a class="ind-card" href="/ordinacije/"><span class="ind-eyebrow">Za stomatološke i privatne ordinacije</span><span class="ind-title">Dok ste kod pacijenta, telefon se javlja.</span><span class="ind-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
+  </div>
 </section>
 
 <div class="container band-rule" aria-hidden="true">
@@ -2511,6 +2555,8 @@ html:not(.js) .faq-panel > div,
         <li><a href="#glas">Glas</a></li>
         <li><a href="#cene">Cene</a></li>
         <li><a href="#kontakt">Kontakt</a></li>
+        <li><a href="/agencije/">Za agencije</a></li>
+        <li><a href="/ordinacije/">Za ordinacije</a></li>
       </ul>
       <a class="wordmark" href="#hero"><span class="wordmark-dot" aria-hidden="true"></span>GLAS AI</a>
     </div>
