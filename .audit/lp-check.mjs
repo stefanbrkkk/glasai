@@ -44,6 +44,7 @@ async function open(page, { w = 390, h = 844, reduce = false, noFx = false, ref 
   await p.waitForTimeout(1600);
   return { ctx, p, errs, posted: () => posted };
 }
+const PERSONAL = 'agent_1001m9qnv1tcfjtshsxe1rn7d50p', SHARED = 'agent_3801m9krbfzzf74s249p8vj9wmfe';
 const FIT = `(() => { const cw = document.documentElement.clientWidth; return document.documentElement.scrollWidth <= cw; })()`;
 
 console.log('\n\x1b[1mTRADE PAGES · form, partner, motion\x1b[0m\n');
@@ -71,12 +72,30 @@ for (const pg of ['agencije', 'ordinacije']) {
   ok(`${pg}: the form posts its page, the partner from ?ref and its own subject`, body.stranica === pg && body.partner === 'test-ref' && body.subject === `Upit sa sajta glasai.online (${pg})` && /^[0-9a-f-]{36}$/.test(body.access_key || ''), { stranica: body.stranica, partner: body.partner, subject: body.subject });
   ok(`${pg}: a sent form says so and celebrates`, st.state === 'ok' && st.ok, st);
   ok(`${pg}: no errors on the phone`, errs.length === 0, errs);
+  /* the personal demo: name and mail come to us, and the call goes to the agent that answers in that name */
+  await p.evaluate(`document.addEventListener('elevenlabs-convai:call', e => { window.__cfg = JSON.parse(JSON.stringify(e.detail.config)); })`);
+  await p.locator('#mine').scrollIntoViewIfNeeded(); await p.waitForTimeout(700);
+  ok(`${pg}: the personal demo asks for a name and a mail, both required`, await p.evaluate(`document.getElementById('m-firma').required && document.getElementById('m-mejl').required && document.getElementById('m-firma').maxLength === 60`));
+  await p.fill('#m-firma', '  Test   „firma” {{x}}  '); await p.fill('#m-mejl', 'demo@example.com');
+  await p.locator('#mine button[type=submit]').tap(); await p.waitForTimeout(1500);
+  const lead = JSON.parse(posted() || '{}'), cfg = await p.evaluate(`window.__cfg || null`);
+  const ms = await p.evaluate(`({ state: document.getElementById('mine-status').getAttribute('data-state'), text: document.getElementById('mine-status').textContent })`);
+  ok(`${pg}: the personal demo posts its own subject, page, partner, the cleaned name and the mail`, lead.subject === `Lični demo sa sajta glasai.online (${pg})` && lead.stranica === pg && lead.partner === 'test-ref' && lead.firma === 'Test „firma” x' && lead.email === 'demo@example.com', lead);
+  ok(`${pg}: the call goes to the personal agent with the name and the trade`, !!cfg && cfg.agentId === PERSONAL && cfg.dynamicVariables?.firma === 'Test „firma” x' && cfg.dynamicVariables?.delatnost === (pg === 'agencije' ? 'agencija' : 'ordinacija'), cfg && { agentId: cfg.agentId, dv: cfg.dynamicVariables });
+  ok(`${pg}: the personal demo says it is ready, with the name`, ms.state === 'ok' && ms.text.includes('„Test „firma” x”'), ms);
   await ctx.close();
   /* the desktop and a narrow phone: nothing spills sideways */
   for (const [w, h] of [[1440, 900], [360, 740]]) {
     const o = await open(pg, { w, h });
     ok(`${pg}: no horizontal scroll at ${w}`, await o.p.evaluate(FIT));
     ok(`${pg}: no errors at ${w}`, o.errs.length === 0, o.errs);
+    if (w === 1440) {
+      /* the plain demo button keeps the shared demo line: no agent swap, no name */
+      await o.p.evaluate(`document.addEventListener('elevenlabs-convai:call', e => { window.__cfg = JSON.parse(JSON.stringify(e.detail.config)); })`);
+      await o.p.locator('.demo [data-demo]').click(); await o.p.waitForTimeout(1500);
+      const c = await o.p.evaluate(`window.__cfg || null`);
+      ok(`${pg}: “Pozovi demo” calls the shared demo line`, !!c && c.agentId === SHARED && !c.dynamicVariables?.firma, c && { agentId: c.agentId, dv: c.dynamicVariables });
+    }
     await o.ctx.close();
   }
 }
