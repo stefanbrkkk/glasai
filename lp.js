@@ -1,4 +1,4 @@
-/* GLAS AI · landing strane: oznaka partnera iz linka, dugme za demo, slanje forme. */
+/* GLAS AI · landing strane: oznaka partnera iz linka, dugme za demo, lični demo, slanje forme. */
 (function () {
   "use strict";
 
@@ -16,17 +16,23 @@
       if (s && s.v && Date.now() - s.t < REF_DAYS * 864e5) ref = s.v;
     }
   } catch (e) {}
-  var refInput = document.querySelector("[data-ref]");
-  if (refInput) refInput.value = ref;
+  var refInputs = document.querySelectorAll("[data-ref]");
+  function putRef() { Array.prototype.forEach.call(refInputs, function (i) { i.value = ref; }); }
+  putRef();
 
   /* Demo: otvara poziv u widgetu ako je njegovo dugme dostupno, inače pokazuje
      gde je dugme. Widget je ElevenLabs element dole desno. */
   var hint = document.querySelector("[data-demo-hint]");
-  function startDemo() {
+  function callWidget() {
     var w = document.querySelector("elevenlabs-convai");
     var root = w && w.shadowRoot;
     var btn = root && (root.querySelector('button[aria-label="Pozovi demo"]') || root.querySelector("button"));
-    if (btn) { btn.click(); return; }
+    if (btn) btn.click();
+    return !!btn;
+  }
+  function startDemo() {
+    personal = null;
+    if (callWidget()) return;
     if (hint) {
       hint.textContent = "Widget se još učitava. Dugme „Pozovi demo” je dole desno.";
       hint.style.color = "var(--signal)";
@@ -34,6 +40,53 @@
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-demo]"), function (b) {
     b.addEventListener("click", startDemo);
+  });
+
+  /* Lični demo: posetilac upiše naziv firme i mejl, a poziv ide agentu koji se
+     javlja tim imenom. Widget ostaje isti; pred svaki poziv šalje događaj
+     elevenlabs-convai:call sa podešavanjem poziva, pa tu menjamo agenta i
+     dodajemo promenljive. Dugmad „Pozovi demo” vraćaju opšti demo. Agent sam
+     ima granice (samo glasai.online, 10 razgovora dnevno, 3 minuta). */
+  var PERSONAL_AGENT = "agent_1001m9qnv1tcfjtshsxe1rn7d50p", personal = null, sentKey = "";
+  document.addEventListener("elevenlabs-convai:call", function (e) {
+    var c = e.detail && e.detail.config;
+    if (!c || !personal) return;
+    c.agentId = PERSONAL_AGENT;
+    var v = {}, k;
+    for (k in c.dynamicVariables || {}) v[k] = c.dynamicVariables[k];
+    for (k in personal) v[k] = personal[k];
+    c.dynamicVariables = v;
+  });
+  function cleanName(s) {
+    return String(s || "").replace(/[\u0000-\u001f{}<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, 60);
+  }
+  var mine = document.getElementById("mine"), mineStatus = document.getElementById("mine-status");
+  if (mine && mineStatus) mine.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var nameEl = mine.querySelector('[name="firma"]'), mailEl = mine.querySelector('[name="email"]');
+    var name = cleanName(nameEl.value);
+    if (!name) { nameEl.value = ""; nameEl.focus(); return; }
+    personal = { firma: name, delatnost: mine.getAttribute("data-delatnost") || "agencija" };
+    var started = callWidget();
+    try { document.dispatchEvent(new CustomEvent("glasai:demo")); } catch (x) {}
+    mineStatus.dataset.state = started ? "ok" : "wait";
+    mineStatus.textContent = started
+      ? "Spremno: asistentkinja se javlja kao „" + name + "”. U prozoru dole desno prihvatite uslove i dozvolite mikrofon."
+      : "Widget se još učitava. Pritisnite dugme ponovo za nekoliko sekundi.";
+    /* upit stiže nama jednom po nazivu i mejlu; demo ne čeka na njega */
+    var key = name + "|" + mailEl.value.trim().toLowerCase();
+    if (key === sentKey || !window.fetch || !window.FormData) return;
+    sentKey = key;
+    var data = {};
+    new FormData(mine).forEach(function (v, k) { data[k] = v; });
+    data.firma = name;
+    data.botcheck = mine.querySelector('[name="botcheck"]').checked;
+    fetch(mine.action, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(data)
+    }).then(function (r) { if (!r.ok) throw new Error("send"); })
+      .catch(function () { if (sentKey === key) sentKey = ""; });
   });
 
   /* Forma: šalje se fetch-om, bez napuštanja strane. Bez JavaScripta radi
@@ -60,7 +113,7 @@
       .then(function (res) {
         if (!res.ok) throw new Error("send");
         form.reset();
-        if (refInput) refInput.value = ref;
+        putRef();
         status.dataset.state = "ok";
         status.textContent = "Hvala! Predračun i upitnik stižu na vaš mejl u roku od jednog radnog dana.";
 

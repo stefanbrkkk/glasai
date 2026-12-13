@@ -231,6 +231,7 @@
   var demo = $(".demo"), cv = $(".orb canvas"), orb = cv ? makeOrb(cv) : null;
   if (orb) {
     $$("[data-demo]").forEach(function (b) { b.addEventListener("click", function () { orb.speak(); }); });
+    d.addEventListener("glasai:demo", function () { orb.speak(); });
     if (fine && !reduce && hero) {
       var hp = 0, hx = 0, hy = 0;
       hero.addEventListener("pointermove", function (e) {
