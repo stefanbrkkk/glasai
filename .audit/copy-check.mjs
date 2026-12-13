@@ -126,7 +126,11 @@ const EXPECT = {
     ok: 'Hvala, upit je stigao. Javljamo se u roku od jednog radnog dana.',
     fail: 'Slanje nije uspelo. Pišite nam na support@glasai.online.'
   },
-  footerNav: ['Kako radi', 'Mogućnosti', 'Glas', 'Cene', 'Kontakt'],
+  footerNav: ['Kako radi', 'Mogućnosti', 'Glas', 'Cene', 'Kontakt', 'Za agencije', 'Za ordinacije'],
+  /* the two trades with a page of their own (/agencije, /ordinacije): the hero's eyebrow links its words, the strip carries a card each — eyebrow and headline as on that page — and the menu and footer name them */
+  eyebrowLinks: [['/agencije/', 'AGENCIJE ZA NEKRETNINE'], ['/ordinacije/', 'ORDINACIJE']],
+  industries: [['/agencije/', 'Za agencije za nekretnine', 'Dok ste na razgledanju, kupac dobija odgovor.'], ['/ordinacije/', 'Za stomatološke i privatne ordinacije', 'Dok ste kod pacijenta, telefon se javlja.']],
+  pageLinks: [['/agencije/', 'Za agencije'], ['/ordinacije/', 'Za ordinacije']],
   footerLegal: 'Agent na početku svakog poziva najavljuje da je veštačka inteligencija.',
   footerCopy: '© 2026 GLAS AI · Beograd',
   footerCompany: 'GLAS AI je usluga firme Studio Planeta, Otona Župančiča 32g, Novi Beograd · MB 62425164 · PIB 106997367',
@@ -195,6 +199,7 @@ console.log('\n\x1b[1mROUND 4 · content, language and claims\x1b[0m\n');
 eq('nav links', (await T('.nav-links .nav-link')).join('|'), EXPECT.nav.join('|'));
 eq('nav CTA', await T1('.nav-actions .btn--primary'), EXPECT.navCta);
 eq('hero eyebrow', await T1('#hero .eyebrow'), EXPECT.eyebrow);
+eq('hero eyebrow: its two trades link to their pages', (await page.$$eval('#hero .eyebrow a', es => es.map(a => a.getAttribute('href') + '=' + a.textContent))).join('|'), EXPECT.eyebrowLinks.map(l => l.join('=')).join('|'));
 eq('h1', await T1('h1'), EXPECT.h1);
 eq('hero sub', await T1('#hero .lede'), EXPECT.heroSub);
 eq('hero CTAs', (await T('.hero-cta .btn')).join('|'), EXPECT.heroCta.join('|'));
@@ -243,6 +248,9 @@ ok('the recording is served as audio', await page.evaluate(`(async () => { const
 /* marquee */
 eq('marquee', await T1('.marquee-run'), EXPECT.marquee);
 eq('marquee section label', await T1('.marquee-label'), 'Za koga');
+eq('trade cards under the strip: link, eyebrow, headline', (await page.$$eval('#za-koga .ind-card', es => es.map(a => [a.getAttribute('href'), a.querySelector('.ind-eyebrow').textContent, a.querySelector('.ind-title').textContent].join('=')))).join('|'), EXPECT.industries.map(l => l.join('=')).join('|'));
+eq('menu: the trade pages after the sections', (await page.$$eval('#menu .menu-link--page', es => es.map(a => a.getAttribute('href') + '=' + a.textContent))).join('|'), EXPECT.pageLinks.map(l => l.join('=')).join('|'));
+ok('every link to a trade page names a page that exists in the repository', (await page.$$eval('a[href^="/agencije/"], a[href^="/ordinacije/"]', es => es.map(a => a.getAttribute('href')))).every(h => fs.existsSync(path.join(ROOT, h, 'index.html'))));
 
 /* pricing */
 eq('pricing h2', await T1('#cene h2'), EXPECT.priceH2);
