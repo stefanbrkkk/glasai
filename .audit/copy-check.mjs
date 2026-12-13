@@ -39,7 +39,7 @@ const EXPECT = {
   eyebrow:    'AI RECEPCIJA ZA AGENCIJE ZA NEKRETNINE I ORDINACIJE',
   h1:         'Nijedan poziv ne ostaje bez odgovora.',
   heroSub:    'Kupac zove za oglas dok ste na razgledanju, pacijent zove dok ste kod pacijenta. Agent se javlja na srpskom, odgovara na pitanja i upisuje razgledanje ili termin direktno u vaš kalendar — 24 sata dnevno.',
-  heroCta:    ['Poslušaj demo', 'Zakaži razgovor'],
+  heroCta:    ['Poslušaj demo', 'Zatraži probu'],
   microstats: ['manje od 2 s do javljanja', '24/7 dostupan', '0 propuštenih poziva'],
 
   problemEyebrow: 'PROBLEM',
@@ -84,8 +84,8 @@ const EXPECT = {
     legal: 'Mikrofon se koristi samo tokom demo razgovora, koji obrađuje servis ElevenLabs.',
     live: 'Slušam',
     cardH: 'Demo je gotov.',
-    cardP: 'Za pun razgovor zakažite petnaest minuta sa nama.',
-    cardBtn: 'Zakaži razgovor'
+    cardP: 'Za probu na vašem broju ostavite mejl ispod.',
+    cardBtn: 'Zatraži probu'
   },
 
   marquee: 'Agencije za nekretnine · Stomatološke ordinacije · Privatne klinike · Frizerski i kozmetički saloni · Auto servisi · Fizioterapeuti · Restorani · Advokatske kancelarije ·',
@@ -108,19 +108,19 @@ const EXPECT = {
     ['Mogu li da tražim da razgovaram sa čovekom?', 'U svakom trenutku. Dovoljno je reći „operater” i poziv ide na vaš broj.'],
     ['Kako se povezuje sa mojim kalendarom?', 'Radi sa Google kalendarom. Celo podešavanje radimo mi.'],
     ['Da li radi na hrvatskom i bosanskom?', 'Da. Razume i odgovara na sva tri jezika i prilagođava se sagovorniku.'],
-    ['Koliko traje podešavanje?', 'Obično pet do sedam dana od prvog razgovora do prvog primljenog poziva.'],
+    ['Koliko traje podešavanje?', 'Obično pet do sedam dana od uplate probe do prvog primljenog poziva.'],
     ['Šta se dešava sa snimcima razgovora?', 'Snimke i transkripte vidite vi i mi, radi podrške. Obrađuje ih servis ElevenLabs, a rok čuvanja dogovaramo sa vama, u skladu sa propisima o zaštiti podataka o ličnosti.']
   ],
 
   ctaH2: 'Čujte ga uživo.',
-  ctaSub: 'Zakažite razgovor od petnaest minuta — pokazaćemo vam kako zvuči vaš budući agent i koliko poziva mesečno propuštate.',
+  ctaSub: 'Ostavite mejl — šaljemo predračun za probu od 20 € i kratak upitnik za podešavanje. Bez poziva i sastanka, osim ako ga sami zatražite.',
   /* the contact section: the client's address, and the words on the laptop's screen */
   kontakt: { eyebrow: 'KONTAKT', h3: 'Pišite nam.', mail: 'support@glasai.online', href: 'mailto:support@glasai.online?subject=GLAS%20AI%20demo&body=Zdravo%2C%0D%0A%0D%0Azanima%20me%20GLAS%20AI.%0D%0A%0D%0AFirma%3A%20%0D%0ATelefon%3A%20%0D%0AKada%20mi%20odgovara%20poziv%3A%20', copy: 'Kopiraj adresu', copied: 'Kopirano' },
 
   /* the form beside the laptop: three labels, a button, where what is typed goes, and the three things it can say */
   ask: {
     labels: ['Firma ili ordinacija', 'Mejl adresa', 'Telefon (nije obavezno)'],
-    send: 'Zatraži demo',
+    send: 'Zatraži probu',
     note: 'Odgovaramo u roku od jednog radnog dana. Podatke koristimo samo da vam odgovorimo na ovaj upit, a do nas ih prenosi servis Web3Forms.',
     sending: 'Šaljemo…',
     ok: 'Hvala, upit je stigao. Javljamo se u roku od jednog radnog dana.',
@@ -402,7 +402,7 @@ const DECLARED_EXTRA = ['Preskoči na sadržaj', 'Meni', 'Snimak uskoro', 'Zaust
   /* the contact section, written for the client's address: an eyebrow, a heading, the address, a button and what it says once pressed */
   'KONTAKT', 'Pišite nam.', 'support@glasai.online', 'Kopiraj adresu', 'Kopirano', 'Adresa je kopirana.',
   /* the form beside it: its labels, its button, where what is typed goes, and what it says while sending, once sent, and when it could not send */
-  'Firma ili ordinacija', 'Mejl adresa', 'Telefon (nije obavezno)', 'Zatraži demo',
+  'Firma ili ordinacija', 'Mejl adresa', 'Telefon (nije obavezno)', 'Zatraži probu',
   'Odgovaramo u roku od jednog radnog dana. Podatke koristimo samo da vam odgovorimo na ovaj upit, a do nas ih prenosi servis Web3Forms.',
   'Šaljemo…', 'Hvala, upit je stigao. Javljamo se u roku od jednog radnog dana.', 'Slanje nije uspelo. Pišite nam na support@glasai.online.'];
 ok('every declared extra still exists in the file — the list is a record, not a wish',
