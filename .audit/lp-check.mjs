@@ -80,7 +80,7 @@ for (const pg of ['agencije', 'ordinacije']) {
   await p.fill('#s-vreme', 'pon-pet 9-17'); await p.selectOption('#s-op', 'Yettel');
   await p.locator('#setup button[type=submit]').tap(); await p.waitForTimeout(250);
   const sb = posts[posts.length - 1] || {};
-  const ss = await p.evaluate(`document.getElementById('setup-status').getAttribute('data-state')`);
+  const ss = await p.evaluate(`document.getElementById('setup-status').getAttribute('data-state') + (getComputedStyle(document.querySelector('#setup button[type=submit]')).display === 'none' ? '' : ' button still shown')`);
   ok(`${pg}: the setup answers come to us under their own subject, with the name, the mail and the answers`, posts.length === before + 1 && sb.subject === `Upitnik sa sajta glasai.online (${pg})` && sb.stranica === pg && sb.firma === 'Test firma' && sb.email === 'test@example.com' && sb.radno_vreme === 'pon-pet 9-17' && sb.operater === 'Yettel' && ss === 'ok', { sb, ss });
   ok(`${pg}: no errors on the phone`, errs.length === 0, errs);
   /* the personal demo: name and mail come to us, and the call goes to the agent that answers in that name */
@@ -105,7 +105,7 @@ for (const pg of ['agencije', 'ordinacije']) {
   const n0 = posts.length;
   await p.locator('#mine-trial').tap(); await p.waitForTimeout(300);
   const tr = posts[posts.length - 1] || {};
-  const ts = await p.evaluate(`({ state: document.getElementById('mine-trial-status').getAttribute('data-state'), text: document.getElementById('mine-trial-status').textContent, btn: document.getElementById('mine-trial').hidden, setup: document.querySelector('#setup [name=firma]').value })`);
+  const ts = await p.evaluate(`({ state: document.getElementById('mine-trial-status').getAttribute('data-state'), text: document.getElementById('mine-trial-status').textContent, btn: document.getElementById('mine-trial').hidden && getComputedStyle(document.getElementById('mine-trial')).display === 'none', setup: document.querySelector('#setup [name=firma]').value })`);
   ok(`${pg}: one press sends the trial request with the demo's name, mail, page and partner`, posts.length === n0 + 1 && tr.subject === `Upit sa sajta glasai.online (${pg})` && tr.stranica === pg && tr.partner === 'test-ref' && tr.firma === 'Test „firma” x' && tr.email === 'demo@example.com' && tr.izvor === 'lični demo' && /^[0-9a-f-]{36}$/.test(tr.access_key || ''), tr);
   ok(`${pg}: the trial request says it is on its way and hands over to the setup questions`, ts.state === 'ok' && ts.text.includes('demo@example.com') && ts.btn && ts.setup === 'Test „firma” x', ts);
   await ctx.close();

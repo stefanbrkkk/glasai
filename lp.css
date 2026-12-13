@@ -55,6 +55,7 @@ p { margin: 0; }
   transition: transform .45s var(--spring), translate .35s var(--ease), background .25s, border-color .25s, box-shadow .35s, color .25s;
 }
 .btn:active { transform: scale(0.95); transition-duration: .09s; }
+.btn[hidden] { display: none; }
 .btn--primary {
   color: var(--ink); border-color: transparent;
   background: linear-gradient(180deg, #FFC878, var(--signal) 52%, var(--signal-deep));
