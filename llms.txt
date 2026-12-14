@@ -1,0 +1,21 @@
+# GLAS AI
+
+> GLAS AI je virtuelna asistentkinja koja se javlja na telefon malih firmi u Srbiji, na srpskom jeziku. Odgovara na pitanja pozivalaca, upisuje termine i razgledanja i javlja vlasniku ko je zvao. Najavljuje da je veštačka inteligencija. Usluga firme Studio Planeta, Novi Beograd (MB 62425164, PIB 106997367).
+
+Za koga: agencije za nekretnine (kupac zove za oglas dok je agent na razgledanju) i privatne ordinacije (pacijent zove dok je doktor kod pacijenta), kao i druge firme kojima pozivi ostaju bez odgovora.
+
+## Stranice
+- [Početna](https://glasai.online/): kako radi, demo razgovor, cene, zahtev za probu
+- [Za agencije za nekretnine](https://glasai.online/agencije/): pitanja o oglasu, zakazivanje razgledanja, lični demo sa imenom agencije
+- [Za ordinacije](https://glasai.online/ordinacije/): radno vreme, okvirne cene, zakazivanje termina, lični demo sa imenom ordinacije
+
+## Cene (decembar 2026)
+- Demo razgovor na sajtu: besplatno
+- Proba 14 dana na broju firme, do 100 minuta: 20 €, odbija se od prve pretplate
+- Starter: 99 € mesečno, 300 minuta razgovora, zakazivanje termina, prebacivanje na čoveka, osnovni izveštaji
+- Professional: 199 € mesečno, 700 minuta, prilagođena skripta i ton, prioritetna podrška
+- Enterprise: po dogovoru (više lokacija, integracije, SLA)
+- Dodatni minut: 0,35 €. Bez ugovorne obaveze.
+
+## Kontakt
+- Mejl: support@glasai.online

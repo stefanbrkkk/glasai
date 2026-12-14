@@ -1,0 +1,23 @@
+name: IndexNow
+on:
+  push:
+    branches: [claude/glas-ai-landing-page-bwwyar]
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Javi IndexNow (Bing, Yandex i drugi) da su strane izmenjene
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Ključ je ime javnog fajla u korenu sajta (32 heks znaka + .txt), kako IndexNow traži.
+          keyfile=$(ls | grep -E '^[0-9a-f]{32}\.txt$' | head -n1)
+          key="${keyfile%.txt}"
+          body=$(printf '{"host":"glasai.online","key":"%s","keyLocation":"https://glasai.online/%s","urlList":["https://glasai.online/","https://glasai.online/agencije/","https://glasai.online/ordinacije/","https://glasai.online/llms.txt"]}' "$key" "$keyfile")
+          curl -sS -o /dev/null -w "IndexNow HTTP %{http_code}\n" -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" -d "$body"
