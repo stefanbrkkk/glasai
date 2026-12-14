@@ -211,7 +211,7 @@
   }
   function burst(host) {
     if (reduce) return;
-    var btn = $(".btn", host), hb = host.getBoundingClientRect(), bb = btn ? btn.getBoundingClientRect() : hb;
+    var btn = $(".btn", host), hb = host.getBoundingClientRect(), bb = btn && btn.offsetWidth ? btn.getBoundingClientRect() : hb;
     var box = d.createElement("div"); box.className = "burst"; box.setAttribute("aria-hidden", "true");
     var cols = ["#FFB454", "#FFD9A0", "#56C8DA", "#6FD48A", "#F2EDE4"];
     for (var k = 0; k < 26; k++) {
