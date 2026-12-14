@@ -1953,6 +1953,7 @@ html:not(.js) .faq-panel > div,
   .faq-panel > div { visibility: visible !important; transition: none !important; }
 }
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://glasai.online/#org","name":"GLAS AI","url":"https://glasai.online/","logo":"https://glasai.online/apple-touch-icon.png","email":"support@glasai.online","legalName":"Studio Planeta","taxID":"106997367","address":{"@type":"PostalAddress","streetAddress":"Otona Župančiča 32g","addressLocality":"Novi Beograd","addressCountry":"RS"}},{"@type":"Service","@id":"https://glasai.online/#service","name":"GLAS AI","serviceType":"AI telefonska asistentkinja (virtuelna recepcija)","description":"Virtuelna asistentkinja koja se javlja na telefon firme na srpskom, odgovara na pitanja i upisuje termine i razgledanja.","url":"https://glasai.online/","provider":{"@id":"https://glasai.online/#org"},"areaServed":{"@type":"Country","name":"Srbija"},"availableLanguage":"sr","offers":[{"@type":"Offer","name":"Proba 14 dana (do 100 minuta)","price":"20","priceCurrency":"EUR","description":"Odbija se od prve pretplate."},{"@type":"Offer","name":"Starter","price":"99","priceCurrency":"EUR","description":"300 minuta razgovora mesečno","priceSpecification":{"@type":"UnitPriceSpecification","price":"99","priceCurrency":"EUR","unitText":"mesečno"}},{"@type":"Offer","name":"Professional","price":"199","priceCurrency":"EUR","description":"700 minuta razgovora mesečno","priceSpecification":{"@type":"UnitPriceSpecification","price":"199","priceCurrency":"EUR","unitText":"mesečno"}}]}]}</script>
 </head>
 <body>
 
@@ -2477,6 +2478,12 @@ html:not(.js) .faq-panel > div,
       <!-- ── the question, asked on the page: it reaches the same address ── -->
       <form class="ask" id="ask" action="https://api.web3forms.com/submit" method="POST" data-reveal>
         <input type="hidden" name="access_key" value="f27b49de-850e-4852-b80b-fb9569b389af">
+        <input type="hidden" name="utm_source" value="" data-src="utm_source">
+        <input type="hidden" name="utm_medium" value="" data-src="utm_medium">
+        <input type="hidden" name="utm_campaign" value="" data-src="utm_campaign">
+        <input type="hidden" name="gclid" value="" data-src="gclid">
+        <input type="hidden" name="fbclid" value="" data-src="fbclid">
+        <input type="hidden" name="referrer" value="" data-src="referrer">
         <input type="hidden" name="subject" value="Upit sa sajta glasai.online">
         <input type="checkbox" name="botcheck" tabindex="-1" hidden>
         <div class="ask-field">
@@ -5879,5 +5886,6 @@ setTimeout(function () {
 
 })();
 </script>
+<script src="/src.js" defer></script>
 </body>
 </html>

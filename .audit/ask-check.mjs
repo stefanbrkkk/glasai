@@ -104,7 +104,8 @@ console.log('\n\x1b[1mTHE INQUIRY FORM · what it sends, and what it says\x1b[0m
   ok('one POST, as JSON, to the form service and nowhere else', p.url === ENDPOINT && p.method === 'POST' && /application\/json/.test(p.type || '') && /application\/json/.test(p.accept || ''), JSON.stringify({ url: p.url, method: p.method, type: p.type }));
   ok('it carries the key, a subject, the firm (trimmed), the address and the phone — and the trap unticked',
      !!sent && 'access_key' in sent && sent.subject === 'Upit sa sajta glasai.online' && sent.firma === 'Ordinacija Test' && sent.email === 'test@example.com' && sent.telefon === '' && !('botcheck' in sent), p.body);
-  ok('it carries nothing else', !!sent && Object.keys(sent).sort().join() === 'access_key,email,firma,subject,telefon', sent ? Object.keys(sent).join() : 'unparseable');
+  ok('it carries nothing else (plus the empty visit-source fields)', !!sent && Object.keys(sent).sort().join() === 'access_key,email,fbclid,firma,gclid,referrer,subject,telefon,utm_campaign,utm_medium,utm_source', sent ? Object.keys(sent).join() : 'unparseable');
+  ok('a direct visit leaves the visit-source fields empty', !!sent && ['utm_source','utm_medium','utm_campaign','gclid','fbclid','referrer'].every(k => sent[k] === ''), p.body);
 
   const after = await state(page);
   ok('once it has arrived the page says so, the fields are empty and the button is free again',
