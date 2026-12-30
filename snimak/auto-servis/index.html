@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#070A12">
+<title>Dva glasa: AI asistent za auto servis — GLAS AI</title>
+<meta name="description" content="Isti razgovor sa dva glasa: AI asistent GLAS AI se javlja u auto servisu na srpskom i upisuje termin. Bez mikrofona i bez prijave.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://glasai.online/snimak/auto-servis/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%23070A12'/%3E%3Ccircle%20cx='16'%20cy='16'%20r='6'%20fill='%23FFB454'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700..800&family=Instrument+Sans:wght@400..600&family=JetBrains+Mono:wght@600&display=swap">
+<link rel="stylesheet" href="/lp.css">
+<style>
+.snimak { padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
+.snimak h1 { font-size: clamp(1.9rem, 1.3rem + 2.6vw, 3rem); margin: 0.8rem 0 1rem; max-width: 20ch; }
+.snimak .lede { margin-bottom: 1.6rem; }
+.player { background: var(--panel); border: 1px solid var(--line-hard); border-radius: var(--r-lg); padding: 1.25rem; max-width: 640px; }
+.player audio { width: 100%; display: block; }
+.player p { color: var(--muted); font-size: 0.9rem; margin-top: 0.75rem; }
+.tr { list-style: none; padding: 0; margin: 2rem 0 0; max-width: 640px; display: grid; gap: 0.7rem; }
+.tr li { display: grid; gap: 0.15rem; padding: 0.8rem 1rem; border-radius: var(--r); border: 1px solid var(--line); }
+.tr b { font: 600 0.72rem var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase; }
+.tr .t-a { background: var(--signal-dim); } .tr .t-a b { color: var(--signal); }
+.tr .t-k b { color: var(--machine); }
+.next { margin-top: 2.2rem; max-width: 640px; display: grid; gap: 1rem; }
+.next p { color: var(--muted-hi); }
+.player + .player { margin-top: 1rem; }
+.player h2 { font-size: 1.15rem; margin: 0 0 0.75rem; }
+</style>
+</head>
+<body data-page="snimak-auto-servis">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="mark" href="/"><i aria-hidden="true"></i>GLAS AI</a>
+    <a class="btn btn--primary btn--sm" href="/#kontakt">Zatražite probu</a>
+  </div>
+</header>
+
+<main>
+<section class="snimak">
+  <div class="wrap">
+    <p class="eyebrow" id="za">Za auto servise</p>
+    <h1>Koji glas da se javlja umesto vas?</h1>
+    <p class="lede">Isti razgovor sa dva glasa, oko 45 sekundi svaki, bez mikrofona i bez prijave. Firma i cene u snimku su izmišljene<span id="firma-note">.</span></p>
+    <div class="player">
+      <h2>Glas A</h2>
+      <audio controls preload="metadata" src="/snimak/auto-servis-a.mp3" aria-label="Snimak razgovora, glas A"></audio>
+    </div>
+    <div class="player">
+      <h2>Glas B</h2>
+      <audio controls preload="metadata" src="/snimak/auto-servis-b.mp3" aria-label="Snimak razgovora, glas B"></audio>
+      <p>Glasovi su napravljeni veštačkom inteligencijom, i asistenta i pozivaoca. Na pravom pozivu asistent se predstavlja kao virtuelni asistent.</p>
+    </div>
+    <ol class="tr" aria-label="Tekst razgovora">
+        <li class="t-a"><b>Asistent</b><span>Dobar dan, dobili ste Auto servis Novak. Ja sam Dragan, virtuelni asistent. Kako mogu da pomognem?</span></li>
+        <li class="t-k"><b>Pozivalac</b><span>Dobar dan. Treba mi mali servis za Golf šesticu. Koliko košta?</span></li>
+        <li class="t-a"><b>Asistent</b><span>Mali servis je četiri hiljade dinara za rad, delovi i ulje se plaćaju posebno. Slobodno je u ponedeljak u osam i trideset ili u trinaest. Šta vam odgovara?</span></li>
+        <li class="t-k"><b>Pozivalac</b><span>Može u osam i trideset.</span></li>
+        <li class="t-a"><b>Asistent</b><span>Važi. Kako se zovete i koji je vaš broj telefona?</span></li>
+        <li class="t-k"><b>Pozivalac</b><span>Marko Petrović, 064 123 45 67.</span></li>
+        <li class="t-a"><b>Asistent</b><span>Upisao sam, Marko Petrović, ponedeljak u osam i trideset. Vidimo se, prijatan dan!</span></li>
+    </ol>
+    <div class="next">
+      <p>Javite nam koji vam se glas više sviđa: A ili B. Posle svakog poziva dobijate ime, broj i termin, a asistent govori vaše usluge, cene i radno vreme.</p>
+      <p>Ako ste stigli iz našeg mejla, dovoljno je da odgovorite na njega. Ili:</p>
+      <p><a class="btn btn--primary" href="/#kontakt">Zatražite probu<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><a href="/">glasai.online</a> · Asistent na početku svakog poziva kaže da je virtuelni asistent.</p>
+    <p>GLAS AI je usluga firme Studio Planeta, Otona Župančiča 32g, Novi Beograd · MB 62425164 · PIB 106997367</p>
+  </div>
+</footer>
+<script>
+/* Kad krene jedan snimak, drugi staje. */
+document.addEventListener("play", function (e) {
+  document.querySelectorAll("audio").forEach(function (a) { if (a !== e.target) a.pause(); });
+}, true);
+/* ?f=Naziv firme: lični snimak iz mejla. Samo tekst, nikad HTML. */
+(function () {
+  var f = new URLSearchParams(location.search).get("f");
+  if (!f) return;
+  f = f.replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, 60);
+  if (!f) return;
+  var za = document.getElementById("za");
+  za.textContent = "Za " + f;
+  document.getElementById("firma-note").textContent = "; kod vas se javlja sa imenom " + f + ".";
+  document.title = "Dva glasa za " + f + " — GLAS AI";
+})();
+</script>
+</body>
+</html>
