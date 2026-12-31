@@ -1474,6 +1474,9 @@ h3 {
 .price-list svg { flex: none; width: 0.95rem; height: 0.95rem; margin-top: 0.28em; color: var(--signal); }
 .price-list svg path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .price .btn { width: 100%; }
+.price-lead { margin-top: clamp(1.6rem, 3vw, 2.25rem); max-width: 52ch; color: var(--muted-hi); }
+.price-lead strong { display: block; font: 800 clamp(1.45rem, 1.1rem + 1.4vw, 2.1rem)/1.2 var(--f-display); letter-spacing: -0.02em; color: var(--signal-hi); margin-bottom: 0.35rem; }
+.price-lead + .price-grid { margin-top: clamp(1.4rem, 2.6vw, 2rem); }
 .price-note {
   margin-top: clamp(1.6rem, 3vw, 2.25rem);
   font-family: var(--f-mono); font-size: var(--t-xs);
@@ -2374,6 +2377,8 @@ html:not(.js) .faq-panel > div,
       <p class="eyebrow">CENE</p>
       <h2 data-lines>Jednostavno kao i sam agent.</h2>
     </div>
+
+    <p class="price-lead" data-reveal><strong>300 minuta razgovora za 99&nbsp;€ mesečno.</strong> Za agencije za nekretnine ta cena važi za prve tri firme koje krenu s probom, kasnije je viša.</p>
 
     <ul class="price-grid">
       <li class="price" data-fx="plan">
