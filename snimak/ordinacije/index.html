@@ -60,7 +60,7 @@
         <li class="t-a"><b>Asistentkinja</b><span>Hvala, Ana. Upisala sam vas za danas u osamnaest časova. Poslaćemo vam podsetnik porukom. Doviđenja!</span></li>
     </ol>
     <div class="next">
-      <p>Vi posle poziva dobijate ime, broj i termin, a u probi asistentkinja zna vaše usluge, cene i radno vreme. Proba traje 14 dana na vašem broju, do 100 minuta, za 20&nbsp;€. Ako asistentkinja za to vreme ne upiše nijedan termin, novac vraćamo.</p>
+      <p>Vi posle poziva dobijate ime, broj i termin, a u probi asistentkinja zna vaše usluge, cene i radno vreme. <span id="proba">Proba traje 14 dana na vašem broju, do 100 minuta, za 20&nbsp;€. Ako asistentkinja za to vreme ne upiše nijedan termin, novac vraćamo.</span></p>
       <p>Ako ste stigli iz našeg mejla, dovoljno je da odgovorite na njega. Ili:</p>
       <p><a class="btn btn--primary" href="/ordinacije/#proba">Zatražite probu<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></p>
     </div>
@@ -77,7 +77,10 @@
 <script>
 /* ?f=Naziv firme: lični snimak iz mejla. Samo tekst, nikad HTML. */
 (function () {
-  var f = new URLSearchParams(location.search).get("f");
+  var q = new URLSearchParams(location.search);
+  /* ?p=1 samo u odgovorima zainteresovanima, dok ima besplatnih mesta (prve tri firme). */
+  if (q.get("p") === "1") document.getElementById("proba").textContent = "Za vas je proba besplatna: 14 dana na vašem broju, do 100 minuta.";
+  var f = q.get("f");
   if (!f) return;
   f = f.replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, 60);
   if (!f) return;
