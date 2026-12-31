@@ -97,6 +97,8 @@ const EXPECT = {
     ['Enterprise', 'Po dogovoru', '', ['Minuti po dogovoru', 'Više lokacija', 'Integracije po meri', 'Ugovor o nivou usluge (SLA)'], 'Pišite nam']
   ],
   priceBadge: 'Preporučujemo',
+  /* kiki 31.12.2026: „300 minuta za 99 €” istaknuto; za agencije 99 € samo za prve tri firme */
+  priceLead: '300 minuta razgovora za 99 € mesečno. Za agencije za nekretnine ta cena važi za prve tri firme koje krenu s probom, kasnije je viša.',
   /* minutes, not calls: a long call costs more than a short one, and the plan now says what it holds */
   priceNote: 'Demo razgovor je besplatan. Proba od 14 dana na vašem broju, do 100 minuta, košta 20 €, a taj iznos odbijamo od prve pretplate ako nastavite. Ako asistentkinja za 14 dana ne upiše nijedan termin, vraćamo 20 €. Dodatni minut 0,35 €. Bez ugovorne obaveze — otkažite bilo kad.',
 
@@ -261,6 +263,7 @@ for (let i = 0; i < 3; i++) {
   eq(`plan ${i + 1} features`, (await page.$$eval(`.price:nth-of-type(${i + 1}) .price-list li`, es => es.map(e => e.textContent))).join('|'), EXPECT.prices[i][3].join('|'));
   eq(`plan ${i + 1} button`, await page.$eval(`.price:nth-of-type(${i + 1}) .btn`, e => e.textContent), EXPECT.prices[i][4]);
 }
+eq('pricing lead', await T1('.price-lead'), EXPECT.priceLead);
 eq('pricing note', await T1('.price-note'), EXPECT.priceNote);
 ok('prices use a non-breaking space before €', (await page.$$eval('.price-fig', es => es.map(e => e.textContent))).filter(t => /€/.test(t)).every(t => / €/.test(t)));
 

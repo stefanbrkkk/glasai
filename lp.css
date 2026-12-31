@@ -206,6 +206,8 @@ p { margin: 0; }
 }
 
 /* ─── prices ──────────────────────────────────────────────────────────── */
+.price-lead { color: var(--muted-hi); max-width: 52ch; margin: 0 0 1.5rem; }
+.price-lead strong { display: block; font: 800 clamp(1.45rem, 1.1rem + 1.4vw, 2.1rem)/1.2 var(--f-display); letter-spacing: -0.02em; color: var(--signal-hi); margin-bottom: 0.35rem; }
 .prices { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; perspective: 1200px; }
 @media (min-width: 760px) { .prices { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.15rem; } }
 .price {
